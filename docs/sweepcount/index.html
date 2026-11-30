@@ -37,7 +37,7 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 /* Démo */
 .demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){.demo{grid-template-columns:1fr}}
-.demo canvas{width:100%;height:auto;border-radius:20px;box-shadow:0 6px 20px #1f4e7925;cursor:crosshair;touch-action:manipulation;background:#ddd}
+.demo canvas{width:100%;height:auto;border-radius:20px;box-shadow:0 6px 20px #1f4e7925;cursor:crosshair;touch-action:none;background:#ddd}
 .panneau{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 20px #1f4e7915}
 .total{font-size:4rem;font-weight:900;line-height:1;color:var(--encre)}
 .statut{font-weight:700;margin:6px 0 2px}.vrai{color:#567;margin:0 0 14px}
@@ -59,12 +59,13 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <div class="carte"><div class="ico">✅</div><h3 data-i="k3">3. Je vérifie</h3><p data-i="k3p">Un point sur chaque objet, le total en gros. Les points orange sont à vérifier ; un tap ajoute un oubli ou retire une erreur.</p></div></div></section>
 
 <section id="essai" class="bande"><h2 data-i="t2">Essayez</h2>
-<p data-i="ep">Cette photo a été comptée par le vrai modèle de l'appli, à partir des deux exemples encadrés en jaune. Bougez le curseur de sensibilité, puis touchez la photo : un tap sur un point le retire, ailleurs il ajoute un objet. C'est exactement ce que fait l'appli.</p>
-<div class="demo"><canvas id="cv" width="1200" height="900" role="img" aria-label="Photo de démonstration avec les objets comptés" data-i="cva" data-attr="aria-label"></canvas>
+<p data-i="ep">À vous : <b>tracez un cadre autour d'une étoile</b> en glissant le doigt ou la souris. SweepCount compte les étoiles, et seulement elles. Ajoutez un cadre autour d'un <b>carré</b> : il compte tout. Bougez ensuite le curseur de sensibilité, et touchez la photo pour corriger : un tap sur un point le retire, ailleurs il ajoute un objet. C'est exactement ce que fait l'appli, avec son vrai modèle.</p>
+<div class="demo"><canvas id="cv" width="1024" height="768" role="img" aria-label="Photo de démonstration : des étoiles et des carrés à compter" data-i="cva" data-attr="aria-label"></canvas>
 <div class="panneau" aria-live="polite"><div class="total" id="tot">–</div><p class="statut" id="st"></p><p class="vrai" id="vr"></p>
 <div class="curseur"><span data-i="s1">Strict</span><input id="sens" type="range" min="-1" max="1" step="0.1" value="0" aria-label="Sensibilité" data-i="sa" data-attr="aria-label"><span data-i="s2">Sensible</span></div>
 <div class="legende"><span style="--c:var(--sur)" data-i="l1">sûr</span><span style="--c:var(--verif)" data-i="l2">à vérifier</span><span style="--c:var(--manuel)" data-i="l3">ajouté</span></div>
-<button class="btn alt" style="margin:8px 0 0" onclick="demoReset()" data-i="rz">Recommencer</button>
+<button class="btn alt" style="margin:8px 0 0" onclick="demoReset()" data-i="rz">Effacer les cadres</button>
+<p class="note" data-i="dt">Astuce : si quelques objets manquent, poussez le curseur vers « Sensible ».</p>
 <p class="note" data-i="dn">Image de démonstration générée par ordinateur. Le calcul se fait dans votre navigateur, rien n'est envoyé.</p></div></div></section>
 
 <section><h2 data-i="t3">Des preuves à partager</h2>
@@ -105,7 +106,7 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <script>
 const en={n1:"The app",n2:"Try it",n3:"Technology",n4:"Pricing",n5:"FAQ",b:"Works offline · no photo uploaded · no ads",h:"Show 2 examples, SweepCount counts the rest",p:"Rebar, pipes, plant pots, screws, pills, boxes… Take a photo, draw a box around one or two typical objects: the app finds every similar object and gives the total, which you check and correct with a tap.",c:"Coming soon on Google Play",c2:"Try it online",ha:"Annotated photo: every counted object has a dot",
 t1:"Three steps, one total",k1:"1. Take the photo",k1p:"Face on, objects clearly visible. Or import a photo from your gallery.",k2:"2. Box 2 examples",k2p:"With your finger, around one or two typical objects. A misplaced box can be moved or resized.",k3:"3. Check",k3p:"A dot on every object, the total in big digits. Orange dots are worth a look; a tap adds a missed object or removes a mistake.",
-t2:"Try it",ep:"This photo was counted by the app's real model, from the two examples boxed in yellow. Move the sensitivity slider, then tap the photo: tapping a dot removes it, tapping elsewhere adds an object. That is exactly what the app does.",cva:"Demo photo with the counted objects",s1:"Strict",s2:"Sensitive",sa:"Sensitivity",l1:"sure",l2:"to check",l3:"added",rz:"Start over",dn:"Computer-generated demo image. The calculation runs in your browser; nothing is sent.",
+t2:"Try it",ep:"Your turn: <b>draw a box around a star</b> by dragging your finger or mouse. SweepCount counts the stars, and only them. Add a box around a <b>square</b>: it counts everything. Then move the sensitivity slider, and tap the photo to correct: tapping a dot removes it, tapping elsewhere adds an object. That is exactly what the app does, with its real model.",cva:"Demo photo: stars and squares to count",s1:"Strict",s2:"Sensitive",sa:"Sensitivity",l1:"sure",l2:"to check",l3:"added",rz:"Clear the boxes",dt:"Tip: if a few objects are missing, push the slider towards “Sensitive”.",dn:"Computer-generated demo image. The calculation runs in your browser; nothing is sent.",
 t3:"Proof you can share",xp:"Every count is saved with a name, a tag (job site, customer, batch) and a note. Export it as an annotated image, a CSV table for Excel, or a one-page PDF report.",pdf:"📄 See a sample PDF report",jpg:"🖼️ Annotated image",
 t4:"The technology",tl:"<li><b>Everything on the phone</b>: the AI runs inside the app, offline. No photo is uploaded and there is no account.</li><li><b>Small objects and large ones</b>: the photo is scaled to your examples, then split into tiles when objects are small (rebar, pills).</li><li><b>A threshold that adapts</b>: it is set from your examples, which must all be found; the sensitivity slider then fine-tunes it.</li><li><b>You stay in control</b>: orange dots to check, add and remove with a tap, an area to count, undo and redo. The total says whether it is automatic or corrected.</li>",
 hh:"Our numbers, honestly",hp:"The current version uses a model <b>without counting-specific training</b>: a well-known vision network (MobileNetV4) that compares every spot of the photo with your examples. Here is what it does on computer-generated test images.",th1:"Test scene",th2:"True count",th3:"Counted",th4:"Error",r1:"Pills",r2:"Touching discs",r3:"Small objects (16 px), 12 tiles",r4:"Round tablets mixed with capsules of the same colour",r5:"Washers mixed with solid discs",
