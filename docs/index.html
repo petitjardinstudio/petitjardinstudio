@@ -1,166 +1,84 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petit Jardin Studio — Chasse au trèfle</title>
-<meta name="description" content="Chasseur de trèfles : l'appli Android qui envoie les enfants chercher des trèfles à quatre feuilles dehors. Sans publicité, aucune donnée collectée.">
+<title>Petit Jardin Studio — Applis Android utiles, sans publicité</title>
+<meta name="description" content="Petit Jardin Studio : des applis Android simples, sans publicité ni collecte de données. Chasseur de trèfles, Bûchomètre, SweepCount.">
 <style>
-:root{--vert:#2e7d32;--clair:#e8f5e9;--soleil:#ffd54f;--texte:#1b3a1d}
-*{box-sizing:border-box}body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--texte);background:#fbfdf8}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;position:sticky;top:0;background:#fbfdf8ee;backdrop-filter:blur(6px);z-index:9}
-.logo{font-weight:800;font-size:1.2rem;color:var(--vert)}nav a{margin-left:20px;color:var(--texte);text-decoration:none;font-weight:600}
-.lang{cursor:pointer;border:2px solid var(--vert);border-radius:20px;padding:4px 12px;background:none;color:var(--vert);font-weight:700;margin-left:20px}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:60px 6vw;background:linear-gradient(180deg,#e8f5e9,#fbfdf8)}
-.hero>*{min-width:0}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px;line-height:1.1}.hero p{font-size:1.2rem}
-.badge{display:inline-block;background:var(--soleil);padding:6px 14px;border-radius:20px;font-weight:800;margin-bottom:16px}
-.btn{display:inline-block;background:var(--vert);color:#fff;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:800;margin-top:16px}
-.btn.alt{background:none;color:var(--vert);border:2px solid var(--vert);margin-left:8px}
-.visuel{position:relative;aspect-ratio:4/3;border-radius:30px;background:#c8e6c9;display:flex;align-items:center;justify-content:center;font-size:7rem;animation:pousse 3s ease-in-out infinite}
-.visuel img{width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 40%;border-radius:30px}
-.credit{position:absolute;right:14px;bottom:10px;font-size:.75rem;color:#fff;background:#0006;padding:2px 8px;border-radius:10px}
-@keyframes pousse{50%{transform:translateY(-8px) rotate(3deg)}}
-section{padding:60px 6vw}h2{font-size:2rem;color:var(--vert);margin-top:0}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.carte{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 20px #2e7d3215}.carte .ico{font-size:2.4rem}
-.ecrans{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;align-items:flex-end}
-.liste{line-height:1.8;padding-left:1.2em}
-.tel{width:150px;border:10px solid #1b3a1d;border-radius:34px;overflow:hidden;box-shadow:0 10px 30px #2e7d3230;background:#fff}
-.tel img{display:block;width:100%}
-.ecrans figcaption{text-align:center;font-weight:700;margin-top:10px}
-.amis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;align-items:stretch}
-.ami{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 20px #2e7d3215}
-.ami img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.ami div{padding:12px 16px}.ami p{font-size:.92rem;margin:0}
-.ami h3{margin:0 0 6px}.ok{color:var(--vert)}.ko{color:#c62828}
-.histoire{background:var(--clair);border-radius:30px;margin:0 6vw;font-size:1.15rem}
-.parents ul{line-height:2;padding-left:1.2em}
-.prix{background:#fff;border:3px solid var(--soleil);border-radius:24px;padding:20px 24px;margin-top:24px;font-size:1.1rem}
-details{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:12px;box-shadow:0 4px 14px #2e7d3210}
-summary{font-weight:800;cursor:pointer}
-.testeurs{background:var(--clair);border-radius:30px;margin:0 6vw 60px;font-size:1.1rem}
+:root{--vert:#2e7d32;--texte:#1f2a22;--fond:#fbfaf6}
+*{box-sizing:border-box}body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--texte);background:var(--fond)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw}
+.logo{font-weight:800;font-size:1.25rem;color:var(--vert)}
+.lang{cursor:pointer;border:2px solid var(--vert);border-radius:20px;padding:4px 12px;background:none;color:var(--vert);font-weight:700}
+.intro{padding:40px 6vw 24px;max-width:900px}
+.intro h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 12px;line-height:1.1}.intro p{font-size:1.2rem;margin:0}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:40px 6vw 60px}
+@media(max-width:980px){.apps{grid-template-columns:1fr}}
+.app{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;box-shadow:0 10px 30px #0000001a;transition:transform .2s,box-shadow .2s}
+.app:hover,.app:focus-visible{transform:translateY(-6px);box-shadow:0 16px 40px #00000026}
+.app .img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.app .img img{width:100%;height:100%;object-fit:cover}
+.app .img svg{width:100%;height:100%}
+.app .txt{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.app h2{margin:0 0 4px;font-size:1.7rem}
+.app .pour{font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;opacity:.75;margin-bottom:10px}
+.app p{margin:0 0 18px;font-size:1.05rem;line-height:1.5}
+.app .go{margin-top:auto;align-self:flex-start;padding:12px 22px;border-radius:30px;color:#fff;font-weight:800}
+.trefle h2{color:#2e7d32}.trefle .go{background:#2e7d32}.trefle .img{background:#c8e6c9}
+.buche h2{color:#2e5e3e}.buche .go{background:#2e5e3e}.buche .img{background:#dfe9df}
+.sweep .img img{object-position:50% 0;transform:scale(1.06);transform-origin:50% 0}
+.sweep h2{color:#1f4e79}.sweep .go{background:#1f4e79}.sweep .img{background:#e8eff7}
+.promesse{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:0 6vw 50px;font-weight:700}
+.promesse span{background:#fff;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px #0000000f}
+.testeurs{margin:0 6vw;background:#e8f5e9;border:3px solid #ffd54f;border-radius:24px;padding:18px 24px;font-size:1.1rem;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.testeurs a{background:#2e7d32;color:#fff;padding:12px 22px;border-radius:30px;font-weight:800;text-decoration:none;white-space:nowrap}
 footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{display:none}.btn.alt{margin-left:0}}
-.jeu{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:820px){.jeu{grid-template-columns:1fr}}
-.cadre{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #2e7d3230;cursor:crosshair;aspect-ratio:1;background:#dfe9dc;touch-action:manipulation}
-.cadre img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.mk{position:absolute;transform:translate(-50%,-50%);font-size:1.6rem;pointer-events:none;text-shadow:0 1px 4px #0008}
-.bx{position:absolute;border-radius:12px;pointer-events:none;box-sizing:border-box}
-.bx.or{border:4px solid #f6b800;box-shadow:0 0 0 2px #0004,0 0 18px #f6b800aa}
-.bx.dt{border:4px solid #fff;box-shadow:0 0 0 2px #0005}
-.bx.gt{border:3px dashed #fff;box-shadow:0 0 0 2px #2e7d32}
-.bx span{position:absolute;left:-4px;top:-30px;background:#f6b800;color:#fff;font-weight:900;font-size:.85rem;padding:2px 8px;border-radius:10px;white-space:nowrap}
-.bx.dt span{background:#fff;color:#333}
-.jeu .msg{font-size:1.15rem;font-weight:800;min-height:3.2em}
-.jeu .btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.jeu button{font:inherit;cursor:pointer}
-.jeu .cred{font-size:.78rem;color:#567}
-.jeu .cred a{color:#567}
-.jeu .pas{font-weight:800;color:var(--vert)}
 </style></head><body>
-<header><div class="logo">🍀 Petit Jardin Studio</div><nav><a href="#app" data-i="n1">L'appli</a><a href="#essaie" data-i="n8">Essaie-moi</a><a href="#ou" data-i="n7">Où chercher</a><a href="#faux-amis" data-i="n4">Faux amis</a><a href="#techno" data-i="n6">Technologie</a><a href="#parents" data-i="n3">Parents</a><a href="#testeurs" data-i="n5">Tester</a><button class="lang" onclick="tl()">EN</button></nav></header>
+<header><div class="logo">🌱 Petit Jardin Studio</div><button class="lang" onclick="tl()">EN</button></header>
 
-<div class="hero" id="app"><div><span class="badge" data-i="b">Sans publicité · aucune donnée collectée</span>
-<h1 data-i="h">L'écran qui envoie jouer dehors</h1>
-<p data-i="p">Les enfants partent à la chasse au trèfle à quatre feuilles dans leur jardin. L'appareil photo les aide à le trouver, et chaque trouvaille rejoint leur collection.</p>
-<a class="btn" href="#testeurs" data-i="c">Bientôt sur Google Play</a><a class="btn alt" href="#testeurs" data-i="c2">Devenir testeur</a></div>
-<div class="visuel" aria-label="main tenant un trèfle à quatre feuilles"><img src="trefle-4-feuilles.jpg" alt="Main tenant un trèfle à quatre feuilles" onerror="this.replaceWith('🍀')"><span class="credit" data-i="ia">Image générée par IA</span></div></div>
+<div class="intro"><h1 data-i="h">Des applis simples, qui font une chose et la font bien</h1>
+<p data-i="p">Chaque appli fonctionne sur le téléphone, sans compte, sans publicité, et n'envoie aucune donnée.</p></div>
 
-<section><h2 data-i="t1">Trouver, compter, garder</h2><div class="cartes">
-<div class="carte"><div class="ico">🔍</div><h3 data-i="k1">Je cherche</h3><p data-i="k1p">L'enfant explore l'herbe, le téléphone l'aide à repérer le trèfle magique. Un cadre doré s'allume quand il en voit un.</p></div>
-<div class="carte"><div class="ico">✋</div><h3 data-i="k2">Je compte</h3><p data-i="k2p">L'enfant compte lui-même les feuilles : 3 ou 4 ? Il apprend à regarder de près.</p></div>
-<div class="carte"><div class="ico">📖</div><h3 data-i="k3">Ma collection</h3><p data-i="k3p">Chaque trèfle trouvé rejoint sa collection, et la mascotte Trèflou grandit avec elle. Un tuto explique comment faire sécher le vrai trèfle.</p></div></div></section>
+<div class="testeurs"><span data-i="tt">🍀 <b>Chasseur de trèfles</b> cherche des testeurs avant sa sortie sur Google Play : un téléphone Android et un peu de pelouse suffisent.</span> <a href="trefles.html#testeurs" data-i="tb">Devenir testeur →</a></div>
 
-<section><h2 data-i="t6">L'appli en images</h2><div class="ecrans">
-<figure><div class="tel"><img data-src="img/ouverture" src="img/ouverture-fr.jpg" alt="Écran d'ouverture"></div><figcaption data-i="e0">L'ouverture</figcaption></figure>
-<figure><div class="tel"><img data-src="img/accueil" src="img/accueil-fr.jpg" alt="Écran d'accueil de l'appli"></div><figcaption data-i="e1">L'accueil, avec Trèflou</figcaption></figure>
-<figure><div class="tel"><img src="img/chasse-fr.jpg" alt="La chasse : un trèfle à 4 feuilles repéré"></div><figcaption data-i="e5">La chasse : le cadre doré !</figcaption></figure>
-<figure><div class="tel"><img data-src="img/tutoriel" src="img/tutoriel-fr.jpg" alt="La présentation"></div><figcaption data-i="e4">La présentation</figcaption></figure>
-<figure><div class="tel"><img data-src="img/guide" src="img/guide-fr.jpg" alt="Le guide du chasseur"></div><figcaption data-i="e2">Le guide du chasseur</figcaption></figure>
-<figure><div class="tel"><img data-src="img/garder" src="img/garder-fr.jpg" alt="Garder son trèfle"></div><figcaption data-i="e3">Garder son trèfle</figcaption></figure>
-</div></section>
+<main class="apps">
+<a class="app trefle" href="trefles.html">
+<div class="img"><img src="trefle-4-feuilles.jpg" alt="Main tenant un trèfle à quatre feuilles" data-i="a1i" data-attr="alt"></div>
+<div class="txt"><div class="pour" data-i="a1f">Pour les enfants</div><h2 data-i="a1">🍀 Chasseur de trèfles</h2>
+<p data-i="a1p">L'écran qui envoie jouer dehors : les enfants partent à la chasse au trèfle à quatre feuilles, et la caméra les aide à le trouver.</p>
+<span class="go" data-i="go">Découvrir →</span></div></a>
 
-<section id="essaie"><h2 data-i="t9">Essaie-moi !</h2>
-<p data-i="jp">Ces photos ont été publiées sur iNaturalist. La plupart cachent un vrai trèfle à 4 feuilles que le photographe n'avait pas remarqué… mais attention aux faux amis ! Touche le trèfle à 4 feuilles, ou réponds « Il n'y en a pas ». Sauras-tu faire aussi bien que l'appli ?</p>
-<div class="jeu"><div class="cadre" id="jcadre"><img id="jimg" alt="Photo de trèfles" draggable="false"></div>
-<div><div class="pas" id="jpas"></div><p class="msg" id="jmsg"></p>
-<div class="btns"><button class="btn alt" id="jnone" type="button"></button><button class="btn" id="jrev" type="button"></button><button class="btn alt" id="jnext" type="button"></button></div>
-<p class="cred" id="jcred"></p></div></div></section>
+<a class="app buche" href="buchometre/">
+<div class="img"><svg viewBox="0 0 480 360" aria-hidden="true">
+<defs><radialGradient id="cerne" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f0cf9c"/><stop offset=".6" stop-color="#e0ac6c"/><stop offset="1" stop-color="#b8834a"/></radialGradient>
+<pattern id="pile" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#a8743f"/><circle cx="13" cy="13" r="12.3" fill="url(#cerne)" stroke="#8b5a2b" stroke-width="1.5"/><circle cx="13" cy="13" r="4.5" fill="none" stroke="#b8834a" stroke-width="1.2"/></pattern></defs>
+<rect y="270" width="480" height="90" fill="#b9c7b5"/>
+<path d="M60 272 L60 128 L240 112 L420 136 L420 272 Z" fill="url(#pile)"/>
+<path d="M60 272 L60 128 L240 112 L420 136 L420 272 Z" fill="none" stroke="#ff9800" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#ff9800" stroke-width="4"><circle cx="60" cy="272" r="8"/><circle cx="420" cy="272" r="8"/><circle cx="240" cy="112" r="7"/></g>
+<rect x="152" y="292" width="176" height="40" rx="20" fill="#1f2a22e6"/><text x="240" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff">1,01 m³</text></svg></div>
+<div class="txt"><div class="pour" data-i="a2f">Pour la maison</div><h2 data-i="a2">🪵 Bûchomètre</h2>
+<p data-i="a2p">Vérifiez votre livraison de bois de chauffage en 30 secondes : le volume en m³ avec la caméra, comparé à votre commande.</p>
+<span class="go" data-i="go">Découvrir →</span></div></a>
 
-<section id="ou"><h2 data-i="t8">Où et quand chercher ?</h2><p data-i="oup">Le trèfle à 4 feuilles est rare (environ un sur 5 000 à 10 000), mais pas introuvable : tout dépend de l'endroit où l'on cherche.</p><div class="cartes"><div class="carte"><div class="ico">📍</div><h3 data-i="ou0">Où ?</h3><p data-i="ou0p">Dans les pelouses pleines de <b>trèfle blanc</b> : au jardin, au parc, au bord des chemins, sur les terrains de jeux. On le reconnaît à ses petites fleurs en boules blanches et au « V » clair sur ses feuilles.</p></div><div class="carte"><div class="ico">☀️</div><h3 data-i="ou1">Quel coin ?</h3><p data-i="ou1p">Un coin où le trèfle est <b>bien touffu</b>, au soleil, dans une pelouse tondue de temps en temps. Plus il y a de trèfles, plus il y a de chances ! Évitez les pelouses traitées et les coins des chiens.</p></div><div class="carte"><div class="ico">📅</div><h3 data-i="ou2">Quand ?</h3><p data-i="ou2p">Du <b>printemps à l'automne</b> (avril à octobre), quand le trèfle pousse bien. Par temps sec ou après la rosée du matin. En hiver, il est petit et rare.</p></div><div class="carte"><div class="ico">🔁</div><h3 data-i="ou3">Le secret des chasseurs</h3><p data-i="ou3p">Un trèfle à 4 feuilles vient souvent d'une plante qui en fait <b>plusieurs</b>. Vous en avez trouvé un ? Cherchez tout autour, et revenez au même endroit dans quelques semaines !</p></div></div></section>
+<a class="app sweep" href="sweepcount/">
+<div class="img"><img src="sweepcount/exemple-image-fr.jpg" alt="Objets comptés automatiquement sur une photo" data-i="a3i" data-attr="alt" onerror="this.outerHTML='<svg viewBox=&quot;18 18 72 72&quot;><rect x=&quot;18&quot; y=&quot;18&quot; width=&quot;72&quot; height=&quot;72&quot; rx=&quot;18&quot; fill=&quot;#1f4e79&quot;/></svg>'"></div>
+<div class="txt"><div class="pour" data-i="a3f">Pour le travail</div><h2 data-i="a3"><svg viewBox="18 18 72 72" aria-hidden="true" style="width:1.3em;height:1.3em;vertical-align:-.25em"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6ca6"/><stop offset="1" stop-color="#13324f"/></linearGradient></defs><rect x="18" y="18" width="72" height="72" rx="18" fill="url(#g)"/><path d="M31,40 V35 Q31,31 35,31 H40 M68,31 H73 Q77,31 77,35 V40 M77,68 V73 Q77,77 73,77 H68 M40,77 H35 Q31,77 31,73 V68" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffb300"><circle cx="43" cy="43" r="4.4"/><circle cx="54" cy="43" r="4.4"/><circle cx="65" cy="43" r="4.4"/><circle cx="43" cy="54" r="4.4"/><circle cx="54" cy="54" r="4.4"/><circle cx="65" cy="54" r="4.4"/></g><g fill="#ffffff73"><circle cx="43" cy="65" r="4.4"/><circle cx="54" cy="65" r="4.4"/><circle cx="65" cy="65" r="4.4"/></g></svg> SweepCount</h2>
+<p data-i="a3p">Montrez 2 exemples, SweepCount compte le reste : fers à béton, tubes, vis, cartons… sur une simple photo.</p>
+<span class="go" data-i="go">Découvrir →</span></div></a>
+</main>
 
-<section id="faux-amis"><h2 data-i="t4">Vrai trèfle ou faux ami ?</h2>
-<p data-i="fa">Beaucoup de plantes ressemblent au trèfle. Le guide de l'appli, lu à voix haute, apprend aux enfants à les reconnaître : les voici toutes.</p>
-<div class="amis">
-<div class="ami"><img src="img/ami-trefle_blanc.jpg" alt="Le trèfle blanc" loading="lazy"><div><h3 class="ok" data-i="am0">✅ Le trèfle blanc</h3><p data-i="am0p">3 feuilles rondes, souvent avec un petit V clair. Ses fleurs sont des boules blanches.</p></div></div>
-<div class="ami"><img src="img/ami-trefle_4_feuilles.jpg" alt="Le trèfle à 4 feuilles" loading="lazy"><div><h3 class="ok" data-i="am1">✅ Le trèfle à 4 feuilles</h3><p data-i="am1p">Le même trèfle, mais avec 4 feuilles : c’est lui, le trésor !</p></div></div>
-<div class="ami"><img src="img/ami-oxalis_corniculata.jpg" alt="L’oxalis (faux trèfle)" loading="lazy"><div><h3 class="ko" data-i="am2">❌ L’oxalis (faux trèfle)</h3><p data-i="am2p">Ses feuilles sont en forme de CŒUR, souvent un peu violettes. Petites fleurs jaunes à 5 pétales.</p></div></div>
-<div class="ami"><img src="img/ami-oxalis_acetosella.jpg" alt="L’oxalis des bois" loading="lazy"><div><h3 class="ko" data-i="am3">❌ L’oxalis des bois</h3><p data-i="am3p">Feuilles en cœur, dans les bois. Fleurs blanches avec de fines lignes roses.</p></div></div>
-<div class="ami"><img src="img/ami-luzerne_lupuline.jpg" alt="La luzerne lupuline" loading="lazy"><div><h3 class="ko" data-i="am4">❌ La luzerne lupuline</h3><p data-i="am4p">Feuilles un peu pointues au bout, et toutes petites boules de fleurs jaunes.</p></div></div>
-<div class="ami"><img src="img/ami-luzerne_tachetee.jpg" alt="La luzerne tachetée" loading="lazy"><div><h3 class="ko" data-i="am5">❌ La luzerne tachetée</h3><p data-i="am5p">Une tache sombre au milieu de chaque feuille. Fleurs jaunes.</p></div></div>
-<div class="ami"><img src="img/ami-oxalis_porte_bonheur.jpg" alt="Le « trèfle porte-bonheur » en pot" loading="lazy"><div><h3 class="ko" data-i="am6">❌ Le « trèfle porte-bonheur » en pot</h3><p data-i="am6p">Vendu comme trèfle à 4 feuilles, mais c’est un oxalis : TOUTES ses feuilles en ont 4, avec une marque violette.</p></div></div>
-<div class="ami"><img src="img/ami-marsilee.jpg" alt="La marsilée" loading="lazy"><div><h3 class="ko" data-i="am7">❌ La marsilée</h3><p data-i="am7p">Une fougère qui pousse DANS l’eau. Toutes ses feuilles ont 4 folioles : ce n’est pas un trèfle !</p></div></div>
-</div><p style="font-size:.8rem;color:#567" data-i="pc">Photos : Becky Dill, Anne Parsons, Matt Schultz, tony_told_me, peakaytea, Theo Summer, Mal Bennett, Shane Johnson (iNaturalist, CC0).</p></section>
+<div class="promesse"><span data-i="v1">🚫 Sans publicité</span><span data-i="v2">🔒 Aucune donnée collectée</span><span data-i="v3">📴 Fonctionne hors ligne</span><span data-i="v4">💶 Achat unique, sans abonnement</span></div>
 
-<section id="techno"><h2 data-i="t7">La technologie</h2>
-<p data-i="tc1">L'appli utilise deux réseaux de neurones conçus pour cette chasse, qui tournent <b>entièrement sur le téléphone</b> : aucune photo n'est envoyée, et tout fonctionne sans réseau.</p>
-<div class="cartes">
-<div class="carte"><div class="ico">🔎</div><h3 data-i="tk1">1. Le détecteur</h3><p data-i="tk1p">Il parcourt l'image de la caméra à trois zooms différents et repère, en une vingtaine de millisecondes, tout ce qui pourrait être un trèfle à 4 feuilles. Il peut en trouver plusieurs à la fois.</p></div>
-<div class="carte"><div class="ico">🔬</div><h3 data-i="tk2">2. Le vérificateur</h3><p data-i="tk2p">Chaque candidat est examiné en haute résolution : forme des folioles, marque blanche en « V », nombre de feuilles. Il a appris d'un grand modèle de vision (DINOv2) avant d'être réduit pour le téléphone. Il ne lui faut que 2 ms par trèfle.</p></div>
-<div class="carte"><div class="ico">👧</div><h3 data-i="tk3">3. L'enfant</h3><p data-i="tk3p">Le dernier mot lui revient : il compte lui-même les feuilles avant de ranger le trèfle dans sa collection. Si l'appli doute, elle affiche « ❓ À vérifier » au lieu de faire la fête.</p></div>
-</div>
-<h3 data-i="ts1">Le suivi en direct</h3>
-<p data-i="ts1p">Un détecteur seul ferait clignoter les cadres plusieurs fois par seconde. L'appli suit donc chaque trèfle d'une image à l'autre, comme un pisteur :</p>
-<ul class="liste" data-i="ts2"><li><b>Elle sent le téléphone bouger</b> : en comparant deux images successives, elle mesure le déplacement de la pelouse et fait glisser les cadres avec elle.</li><li><b>Des cadres calmes</b> : un trèfle n'apparaît qu'après avoir été vu sur plusieurs images d'affilée (pas de flash trompeur), son cadre est lissé pour ne pas trembler, et il ne disparaît pas au premier flou.</li><li><b>La flèche dorée</b> : l'enfant est passé trop vite ? L'appli se souvient de l'endroit où elle a aperçu le trèfle, continue de le situer pendant que le téléphone bouge, et une flèche dorée et la voix de Trèflou indiquent où revenir.</li><li><b>La loupe</b> : la caméra s'ouvre en zoom ×2 (le téléphone recadre son capteur : l'image reste nette). Si les trèfles sont encore tout petits à l'écran, la loupe devient dorée et Trèflou propose de zoomer davantage.</li></ul>
-<h3 data-i="tt1">Ce qu'il a appris</h3>
-<ul class="liste" data-i="tl1"><li>Environ 1 600 vrais trèfles à 4 feuilles annotés et des milliers de trèfles à 3 feuilles, venant de nombreux photographes.</li><li>Près de 4 000 photos de « faux amis » : oxalis, marsilée, luzernes…</li><li>Plus de 7 000 photos hors pelouse : feuilles mortes, lierre, jardins, fleurs…</li><li>Des dessins de trèfles, des photos d'écran en gros plan et près de 1 600 gros plans de fleurs, pour ne pas se laisser piéger.</li><li>Des centaines de photos de trèfles iNaturalist relues une par une : les vrais 4 feuilles retrouvés deviennent des exemples, les pièges aussi.</li><li>Des trèfles « opérés » : à partir de vrais trèfles, on ajoute ou retire une foliole pour lui apprendre à <i>compter</i>.</li></ul>
-<h3 data-i="tt2">Ses résultats</h3>
-<p data-i="tr1">Mesurés sur des dizaines de milliers de photos qu'il n'a jamais vues pendant son apprentissage :</p>
-<ul class="liste" data-i="tl2"><li><b>99,99 % de tranquillité</b> : sur 23 829 photos de la vie quotidienne, de fleurs, de textures et de lieux, seulement 2 déclenchent une fausse alerte, soit moins d'une sur 10 000. 150 fois moins qu'au tout début, et aucune sur 8 189 photos de fleurs.</li><li><b>Pas dupe des faux amis</b> : une seule fausse alerte sur 5 673 photos pièges (oxalis, marsilée, feuilles mortes, lierre…).</li><li><b>3 trèfles à 4 feuilles sur 4 repérés dès la première image</b>, sur des photos jamais vues. Et pendant que l'enfant balaie la pelouse, la caméra analyse plusieurs images par seconde : chaque trèfle a vite une deuxième, une troisième chance.</li><li><b>La bonne hauteur</b> : sans zoom, le trèfle est bien repéré de 3 cm à environ 50 cm ; avec la loupe ×2, jusqu'à environ 1 m (mesuré sur photos, d'où le zoom par défaut). Plus haut, il devient trop petit à l'écran.</li><li><b>Et les trèfles à 5 feuilles ?</b> 9 sur 10 font aussi briller le cadre doré : à l'enfant de compter !</li></ul>
-<p style="font-size:.85rem;color:#567" data-i="tl3">Données d'entraînement libres (licences CC0 / CC BY : iNaturalist, Roboflow Universe, Open Images, Openverse, Wikimedia Commons) et modèles open source (Apache 2.0). Les auteurs sont cités dans l'appli.</p>
-</section>
-
-<section class="histoire" id="histoire"><h2 data-i="t2">Notre histoire</h2><p data-i="s">Enfant, je passais des heures à chercher des trèfles à quatre feuilles dans le jardin. Aujourd'hui je travaille dans l'intelligence artificielle, et j'ai voulu mettre cette technologie au service de cette même magie : une détection en temps réel, directement sur le téléphone, pour donner aux enfants l'envie de sortir. — Jason</p></section>
-
-<section class="parents" id="parents"><h2 data-i="t3">Pour les parents</h2><ul>
-<li data-i="l1">✅ Aucune publicité, jamais</li>
-<li data-i="l2">✅ Aucune donnée collectée : pas de compte, pas de traceur, aucune photo envoyée. La reconnaissance se fait sur le téléphone.</li>
-<li data-i="l3">✅ Espace parents protégé par une question d'adulte</li>
-<li data-i="l4">✅ Pensé pour les enfants qui ne lisent pas encore : grands boutons, voix de la mascotte</li>
-<li data-i="l5">✅ Pensé pour passer plus de temps dehors que sur l'écran</li></ul>
-<div class="prix" data-i="px">🎁 <b>Gratuit 15 minutes de chasse par semaine</b> (recharge chaque lundi). Pour chasser sans limite : <b>un achat unique</b>, sans abonnement, dans l'Espace parents. La collection, la mascotte et le guide restent toujours accessibles.</div>
-<h3 data-i="fq">Questions fréquentes</h3>
-<details><summary data-i="q1">Sur quels téléphones ?</summary><p data-i="r1">Android 8 ou plus récent. Pas encore sur iPhone.</p></details>
-<details><summary data-i="q2">Faut-il Internet ?</summary><p data-i="r2">Non. La chasse fonctionne sans réseau, au fond du jardin comme en vacances. Seul l'achat passe par le Play Store.</p></details>
-<details><summary data-i="q3">Pour quel âge ?</summary><p data-i="r3">Surtout de 4 à 10 ans, avec ou sans un adulte.</p></details>
-<details><summary data-i="q4">La mascotte ne parle pas ?</summary><p data-i="r4">L'appli utilise la synthèse vocale du téléphone. L'Espace parents indique si une voix doit être installée.</p></details>
-<details><summary data-i="q5">L'appli se trompe-t-elle ?</summary><p data-i="r5">Ça peut arriver, surtout de loin. C'est pour ça que l'enfant compte toujours les feuilles lui-même avant de ranger un trèfle dans sa collection.</p></details>
-<p><span data-i="ct">Contact :</span> <a href="mailto:contact.petitjardinstudio@gmail.com">contact.petitjardinstudio@gmail.com</a></p></section>
-
-<section class="testeurs" id="testeurs"><h2 data-i="t5">Aidez-nous à tester !</h2>
-<p data-i="tt">L'appli est en test avant sa sortie sur Google Play. Vous avez un téléphone Android et un peu de pelouse ? C'est gratuit et ça prend 2 minutes : 1) rejoignez le groupe des testeurs avec votre compte Gmail, 2) sur votre téléphone, ouvrez le lien « Devenir testeur » et installez l'appli. Gardez-la 14 jours et faites quelques chasses !</p>
-<a class="btn" href="https://groups.google.com/g/testeurs-chasseur-de-trfles" data-i="tb">1. Rejoindre le groupe</a> <a class="btn alt" href="https://play.google.com/apps/testing/app.cloverhunter" data-i="tb2">2. Devenir testeur</a></section>
-
-<footer>© 2026 Petit Jardin Studio · <a href="buchometre/index.html">🪵 Bûchomètre</a> · <a href="mentions-legales.html" data-i="ml">Mentions légales</a> · <a href="confidentialite.html" data-i="pv">Confidentialité</a></footer>
+<footer>© 2026 Petit Jardin Studio · <a href="mentions-legales.html" data-i="ml">Mentions légales</a> · <a href="mailto:contact.petitjardinstudio@gmail.com">contact.petitjardinstudio@gmail.com</a></footer>
 <script>
-const en={t8:"Where and when to look?",oup:"Four-leaf clovers are rare (about one in 5,000 to 10,000), but not impossible to find: it all depends on where you look.",ou0:"Where?",ou0p:"In lawns full of <b>white clover</b>: in the garden, the park, along paths, on playgrounds. You can tell it by its small white ball-shaped flowers and the pale “V” on its leaves.",ou1:"Which spot?",ou1p:"A spot where the clover is <b>thick</b>, in the sun, in a lawn that is mown now and then. The more clovers, the better your chances! Avoid treated lawns and dog corners.",ou2:"When?",ou2p:"From <b>spring to autumn</b> (April to October), when clover grows well. In dry weather or after the morning dew. In winter it is small and scarce.",ou3:"The hunters' secret",ou3p:"A four-leaf clover often comes from a plant that makes <b>several</b>. Found one? Look all around it, and come back to the same spot a few weeks later!",n1:"The app",n3:"Parents",n4:"Look-alikes",n5:"Test it",n6:"Technology",n7:"Where to look",n8:"Try me",t9:"Try me!",jp:"These photos were posted on iNaturalist. Most of them hide a real four-leaf clover the photographer hadn't noticed… but watch out for look-alikes! Tap the four-leaf clover, or answer “There isn't one”. Can you do as well as the app?",b:"No ads · no data collected",h:"The screen that sends kids outside",p:"Kids go hunting for four-leaf clovers in their garden. The camera helps them find one, and every find goes into their collection.",c:"Coming soon on Google Play",c2:"Become a tester",ia:"AI-generated image",
-t1:"Find, count, keep",k1:"I search",k1p:"Kids explore the grass while the phone helps spot the lucky clover. A golden frame lights up when it sees one.",k2:"I count",k2p:"Kids count the leaves themselves: 3 or 4? They learn to look closely.",k3:"My collection",k3p:"Every clover found joins their collection, and Clovy the mascot grows with it. A tutorial shows how to press the real clover.",
-e1:"Home, with Clovy",e2:"The hunter's guide",e3:"Keeping your clover",
-t4:"Real clover or look-alike?",fa:"Many plants look like clover. The app's guide, read aloud, teaches kids to tell them apart: here they all are.",am0:"✅ White clover",am0p:"3 round leaves, often with a small pale V. Its flowers are white balls.",am1:"✅ The four-leaf clover",am1p:"The same clover, but with 4 leaves: that’s the treasure!",am2:"❌ Wood sorrel (fake clover)",am2p:"Its leaves are HEART-shaped, often a little purple. Small yellow flowers with 5 petals.",am3:"❌ Common wood sorrel",am3p:"Heart-shaped leaves, in the woods. White flowers with thin pink lines.",am4:"❌ Black medick",am4p:"Leaves slightly pointed at the tip, and tiny balls of yellow flowers.",am5:"❌ Spotted medick",am5p:"A dark spot in the middle of each leaf. Yellow flowers.",am6:"❌ The potted “lucky clover”",am6p:"Sold as a four-leaf clover, but it’s a wood sorrel: ALL its leaves have 4 leaflets, with a purple mark.",am7:"❌ Water clover",am7p:"A fern that grows IN water. All its leaves have 4 leaflets: it’s not a clover!",pc:"Photos: Becky Dill, Anne Parsons, Matt Schultz, tony_told_me, peakaytea, Theo Summer, Mal Bennett, Shane Johnson (iNaturalist, CC0).",
-t2:"Our story",s:"As a kid, I spent hours looking for four-leaf clovers in the garden. Today I work in artificial intelligence, and I wanted to put that technology to work for the same magic: real-time detection, right on the phone, to make kids want to go outside. — Jason",
-t3:"For parents",l1:"✅ No ads, ever",l2:"✅ No data collected: no account, no tracking, no photo uploaded. Recognition happens on the phone.",l3:"✅ Parents' area protected by a grown-up question",l4:"✅ Made for kids who can't read yet: big buttons, a talking mascot",l5:"✅ Designed for more time outside than on screen",
-px:"🎁 <b>15 minutes of free hunting every week</b> (refilled every Monday). For unlimited hunting: <b>a single purchase</b>, no subscription, in the parents' area. The collection, the mascot and the guide always stay available.",
-fq:"FAQ",q1:"Which phones?",r1:"Android 8 or newer. Not on iPhone yet.",q2:"Does it need the internet?",r2:"No. Hunting works with no signal, at the bottom of the garden or on holiday. Only the purchase goes through the Play Store.",q3:"What age?",r3:"Mostly 4 to 10, with or without a grown-up.",q4:"The mascot doesn't speak?",r4:"The app uses the phone's text-to-speech. The parents' area tells you if a voice needs to be installed.",q5:"Can the app make mistakes?",r5:"It can, especially from far away. That's why kids always count the leaves themselves before adding a clover to their collection.",ct:"Contact:",
-t5:"Help us test!",tt:"The app is being tested before its release on Google Play. Got an Android phone and a bit of lawn? It's free and takes 2 minutes: 1) join the testers group with your Gmail account, 2) on your phone, open the “Become a tester” link and install the app. Keep it for 14 days and go hunting a few times!",tb:"1. Join the group",tb2:"2. Become a tester",
-t6:"The app in pictures",e0:"The opening",e5:"The hunt: the golden frame!",e4:"The introduction",
-t7:"The technology",tc1:"The app uses two neural networks built for this hunt, running <b>entirely on the phone</b>: no photo is ever sent, and everything works offline.",
-tk1:"1. The detector",tk1p:"It scans the camera image at three zoom levels and, in about twenty milliseconds, spots anything that could be a four-leaf clover. It can find several at once.",
-tk2:"2. The verifier",tk2p:"Each candidate is examined in high resolution: leaflet shape, white “V” mark, number of leaves. It learned from a large vision model (DINOv2) before being shrunk for the phone. It needs only 2 ms per clover.",
-tk3:"3. The child",tk3p:"The child has the final say, counting the leaves before adding the clover to the collection. When the app is unsure, it shows “❓ Check it” instead of celebrating.",
-ts1:"Live tracking",ts1p:"A detector alone would make frames flicker several times a second. So the app follows each clover from one frame to the next, like a tracker:",ts2:"<li><b>It feels the phone move</b>: by comparing two successive frames, it measures how the lawn shifted and slides the frames along with it.</li><li><b>Calm frames</b>: a clover only appears after being seen on several frames in a row (no misleading flash), its frame is smoothed so it doesn't shake, and it doesn't vanish at the first blur.</li><li><b>The golden arrow</b>: did the child sweep past too fast? The app remembers where it glimpsed the clover, keeps locating it as the phone moves, and a golden arrow and Trèflou's voice show where to go back.</li><li><b>The magnifier</b>: the camera opens at ×2 zoom (the phone crops its sensor, so the image stays sharp). If the clovers still look tiny on screen, the magnifier turns gold and Trèflou suggests zooming in more.</li>",
-tt1:"What it learned from",tl1:"<li>About 1,600 annotated real four-leaf clovers and thousands of three-leaf clovers, from many photographers.</li><li>Nearly 4,000 photos of look-alikes: wood sorrel, water clover, medick…</li><li>Over 7,000 non-lawn photos: dead leaves, ivy, gardens, flowers…</li><li>Clover drawings, close-up photos of screens and nearly 1,600 flower close-ups, so it isn't fooled.</li><li>Hundreds of iNaturalist clover photos checked one by one: the real four-leaf clovers found become examples, and so do the traps.</li><li>“Operated” clovers: starting from real clovers, a leaflet is added or removed to teach it to <i>count</i>.</li>",
-tt2:"Its results",tr1:"Measured on tens of thousands of photos it never saw during training:",tl2:"<li><b>99.99% peace of mind</b>: out of 23,829 everyday, flower, texture and place photos, only 2 trigger a false alert, fewer than 1 in 10,000. 150 times fewer than at the very start, and none among 8,189 flower photos.</li><li><b>Not fooled by look-alikes</b>: a single false alert in 5,673 trap photos (wood sorrel, water clover, dead leaves, ivy…).</li><li><b>3 out of 4 four-leaf clovers spotted from the very first frame</b>, on never-seen photos. And while the child sweeps the lawn, the camera analyses several frames per second: every clover quickly gets a second and third chance.</li><li><b>The right height</b>: without zoom, clovers are spotted from 3 cm to about 50 cm; with the ×2 magnifier, up to about 1 m (measured on photos, hence the default zoom). Higher up, the clover gets too small on screen.</li><li><b>What about five-leaf clovers?</b> 9 out of 10 light up the golden frame too: the child counts!</li>",
-tl3:"Open training data (CC0 / CC BY: iNaturalist, Roboflow Universe, Open Images, Openverse, Wikimedia Commons) and open-source models (Apache 2.0). Authors are credited in the app.",ml:"Legal notice",pv:"Privacy"};
-const fr={};document.querySelectorAll("[data-i]").forEach(e=>fr[e.dataset.i]=e.innerHTML);var cur="fr";
-function tl(){cur=cur=="fr"?"en":"fr";const d=cur=="fr"?fr:en;document.querySelectorAll("[data-i]").forEach(e=>{if(d[e.dataset.i]!==undefined)e.innerHTML=d[e.dataset.i]});document.querySelectorAll("img[data-src]").forEach(i=>i.src=i.dataset.src+"-"+cur+".jpg");document.documentElement.lang=cur;document.querySelector(".lang").textContent=cur=="fr"?"EN":"FR";window.jeuLang&&jeuLang()}
+// Anciens liens (fiche Play, testeurs) : la page des trèfles était ici. Ses ancres y renvoient.
+if(["#app","#essaie","#ou","#faux-amis","#techno","#histoire","#parents","#testeurs","#tester"].includes(location.hash))
+  location.replace("trefles.html"+(location.hash=="#tester"?"#testeurs":location.hash));
+const en={tt:"🍀 <b>Clover Hunter</b> is looking for testers before its Google Play release: an Android phone and a bit of lawn are all you need.",tb:"Become a tester →",h:"Simple apps that do one thing and do it well",p:"Every app runs on the phone, with no account, no ads, and sends no data.",
+a1i:"Hand holding a four-leaf clover",a1f:"For kids",a1:"🍀 Clover Hunter",a1p:"The screen that sends kids outside: they go hunting for four-leaf clovers, and the camera helps them find one.",
+a2f:"For the home",a2:"🪵 Woodpile Meter",a2p:"Check your firewood delivery in 30 seconds: the volume in m³ with your camera, compared with your order.",
+a3i:"Objects counted automatically on a photo",a3f:"For work",a3p:"Show 2 examples, SweepCount counts the rest: rebar, pipes, screws, boxes… on a single photo.",
+go:"Discover →",v1:"🚫 No ads",v2:"🔒 No data collected",v3:"📴 Works offline",v4:"💶 One-time purchase, no subscription",ml:"Legal notice"};
+const fr={};document.querySelectorAll("[data-i]").forEach(e=>fr[e.dataset.i]=e.dataset.attr?e.getAttribute(e.dataset.attr):e.innerHTML);var cur="fr";
+function tl(){cur=cur=="fr"?"en":"fr";const d=cur=="fr"?fr:en;document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v===undefined)return;if(e.dataset.attr)e.setAttribute(e.dataset.attr,v);else e.innerHTML=v});const s=document.querySelector(".sweep img");if(s)s.src="sweepcount/exemple-image-"+cur+".jpg";document.documentElement.lang=cur;document.querySelector(".lang").textContent=cur=="fr"?"EN":"FR"}
 if(navigator.language&&!navigator.language.startsWith("fr"))tl();
-</script>
-<script src="jeu.js"></script></body></html>
+</script></body></html>
