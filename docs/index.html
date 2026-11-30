@@ -26,9 +26,9 @@ section{padding:60px 6vw}h2{font-size:2rem;color:var(--vert);margin-top:0}
 .tel{width:150px;border:10px solid #1b3a1d;border-radius:34px;overflow:hidden;box-shadow:0 10px 30px #2e7d3230;background:#fff}
 .tel img{display:block;width:100%}
 .ecrans figcaption{text-align:center;font-weight:700;margin-top:10px}
-.amis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:start;max-width:820px}
+.amis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;align-items:stretch}
 .ami{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 20px #2e7d3215}
-.ami img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.ami div{padding:18px 22px}
+.ami img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.ami div{padding:12px 16px}.ami p{font-size:.92rem;margin:0}
 .ami h3{margin:0 0 6px}.ok{color:var(--vert)}.ko{color:#c62828}
 .histoire{background:var(--clair);border-radius:30px;margin:0 6vw;font-size:1.15rem}
 .parents ul{line-height:2;padding-left:1.2em}
@@ -62,11 +62,17 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 </div></section>
 
 <section id="faux-amis"><h2 data-i="t4">Vrai trèfle ou faux ami ?</h2>
-<p data-i="fa">Beaucoup de plantes ressemblent au trèfle. Le guide de l'appli apprend aux enfants à les reconnaître.</p>
+<p data-i="fa">Beaucoup de plantes ressemblent au trèfle. Le guide de l'appli, lu à voix haute, apprend aux enfants à les reconnaître : les voici toutes.</p>
 <div class="amis">
-<div class="ami"><img src="img/vrai-trefle.jpg" alt="Vrai trèfle à quatre feuilles"><div><h3 class="ok" data-i="a1">✅ Le vrai trèfle à 4 feuilles</h3><p data-i="a1p">Folioles arrondies, avec souvent un « V » blanchâtre dessiné sur chacune. C'est le trèfle blanc des pelouses.</p></div></div>
-<div class="ami"><img src="img/oxalis.jpg" alt="Oxalis, le faux trèfle porte-bonheur"><div><h3 class="ko" data-i="a2">❌ L'oxalis « porte-bonheur »</h3><p data-i="a2p">Folioles en forme de cœur. Vendue en pot comme « trèfle à 4 feuilles », ce n'est pas un trèfle !</p></div></div>
-</div><p style="font-size:.8rem;color:#567" data-i="pc">Photos : Anne Parsons, Mal Bennett (iNaturalist, CC0).</p></section>
+<div class="ami"><img src="img/ami-trefle_blanc.jpg" alt="Le trèfle blanc" loading="lazy"><div><h3 class="ok" data-i="am0">✅ Le trèfle blanc</h3><p data-i="am0p">3 feuilles rondes, souvent avec un petit V clair. Ses fleurs sont des boules blanches.</p></div></div>
+<div class="ami"><img src="img/ami-trefle_4_feuilles.jpg" alt="Le trèfle à 4 feuilles" loading="lazy"><div><h3 class="ok" data-i="am1">✅ Le trèfle à 4 feuilles</h3><p data-i="am1p">Le même trèfle, mais avec 4 feuilles : c’est lui, le trésor !</p></div></div>
+<div class="ami"><img src="img/ami-oxalis_corniculata.jpg" alt="L’oxalis (faux trèfle)" loading="lazy"><div><h3 class="ko" data-i="am2">❌ L’oxalis (faux trèfle)</h3><p data-i="am2p">Ses feuilles sont en forme de CŒUR, souvent un peu violettes. Petites fleurs jaunes à 5 pétales.</p></div></div>
+<div class="ami"><img src="img/ami-oxalis_acetosella.jpg" alt="L’oxalis des bois" loading="lazy"><div><h3 class="ko" data-i="am3">❌ L’oxalis des bois</h3><p data-i="am3p">Feuilles en cœur, dans les bois. Fleurs blanches avec de fines lignes roses.</p></div></div>
+<div class="ami"><img src="img/ami-luzerne_lupuline.jpg" alt="La luzerne lupuline" loading="lazy"><div><h3 class="ko" data-i="am4">❌ La luzerne lupuline</h3><p data-i="am4p">Feuilles un peu pointues au bout, et toutes petites boules de fleurs jaunes.</p></div></div>
+<div class="ami"><img src="img/ami-luzerne_tachetee.jpg" alt="La luzerne tachetée" loading="lazy"><div><h3 class="ko" data-i="am5">❌ La luzerne tachetée</h3><p data-i="am5p">Une tache sombre au milieu de chaque feuille. Fleurs jaunes.</p></div></div>
+<div class="ami"><img src="img/ami-oxalis_porte_bonheur.jpg" alt="Le « trèfle porte-bonheur » en pot" loading="lazy"><div><h3 class="ko" data-i="am6">❌ Le « trèfle porte-bonheur » en pot</h3><p data-i="am6p">Vendu comme trèfle à 4 feuilles, mais c’est un oxalis : TOUTES ses feuilles en ont 4, avec une marque violette.</p></div></div>
+<div class="ami"><img src="img/ami-marsilee.jpg" alt="La marsilée" loading="lazy"><div><h3 class="ko" data-i="am7">❌ La marsilée</h3><p data-i="am7p">Une fougère qui pousse DANS l’eau. Toutes ses feuilles ont 4 folioles : ce n’est pas un trèfle !</p></div></div>
+</div><p style="font-size:.8rem;color:#567" data-i="pc">Photos : Becky Dill, Anne Parsons, Matt Schultz, tony_told_me, peakaytea, Theo Summer, Mal Bennett, Shane Johnson (iNaturalist, CC0).</p></section>
 
 <section id="techno"><h2 data-i="t7">La technologie</h2>
 <p data-i="tc1">L'appli utilise deux réseaux de neurones conçus pour cette chasse, qui tournent <b>entièrement sur le téléphone</b> : aucune photo n'est envoyée, et tout fonctionne sans réseau.</p>
@@ -112,7 +118,7 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 const en={n1:"The app",n3:"Parents",n4:"Look-alikes",n5:"Test it",n6:"Technology",b:"No ads · no data collected",h:"The screen that sends kids outside",p:"Kids go hunting for four-leaf clovers in their garden. The camera helps them find one, and every find goes into their collection.",c:"Coming soon on Google Play",c2:"Become a tester",ia:"AI-generated image",
 t1:"Find, count, keep",k1:"I search",k1p:"Kids explore the grass while the phone helps spot the lucky clover. A golden frame lights up when it sees one.",k2:"I count",k2p:"Kids count the leaves themselves: 3 or 4? They learn to look closely.",k3:"My collection",k3p:"Every clover found joins their collection, and Clovy the mascot grows with it. A tutorial shows how to press the real clover.",
 e1:"Home, with Clovy",e2:"The hunter's guide",e3:"Keeping your clover",
-t4:"Real clover or look-alike?",fa:"Many plants look like clover. The app's guide teaches kids to tell them apart.",a1:"✅ The real four-leaf clover",a1p:"Rounded leaflets, often with a pale white “V” on each one. It is the white clover of lawns.",a2:"❌ The “lucky clover” oxalis",a2p:"Heart-shaped leaflets. Sold in pots as a “four-leaf clover”, but it is not a clover!",pc:"Photos: Anne Parsons, Mal Bennett (iNaturalist, CC0).",
+t4:"Real clover or look-alike?",fa:"Many plants look like clover. The app's guide, read aloud, teaches kids to tell them apart: here they all are.",am0:"✅ White clover",am0p:"3 round leaves, often with a small pale V. Its flowers are white balls.",am1:"✅ The four-leaf clover",am1p:"The same clover, but with 4 leaves: that’s the treasure!",am2:"❌ Wood sorrel (fake clover)",am2p:"Its leaves are HEART-shaped, often a little purple. Small yellow flowers with 5 petals.",am3:"❌ Common wood sorrel",am3p:"Heart-shaped leaves, in the woods. White flowers with thin pink lines.",am4:"❌ Black medick",am4p:"Leaves slightly pointed at the tip, and tiny balls of yellow flowers.",am5:"❌ Spotted medick",am5p:"A dark spot in the middle of each leaf. Yellow flowers.",am6:"❌ The potted “lucky clover”",am6p:"Sold as a four-leaf clover, but it’s a wood sorrel: ALL its leaves have 4 leaflets, with a purple mark.",am7:"❌ Water clover",am7p:"A fern that grows IN water. All its leaves have 4 leaflets: it’s not a clover!",pc:"Photos: Becky Dill, Anne Parsons, Matt Schultz, tony_told_me, peakaytea, Theo Summer, Mal Bennett, Shane Johnson (iNaturalist, CC0).",
 t2:"Our story",s:"As a kid, I spent hours looking for four-leaf clovers in the garden. Today I work in artificial intelligence, and I wanted to put that technology to work for the same magic: real-time detection, right on the phone, to make kids want to go outside. — Jason",
 t3:"For parents",l1:"✅ No ads, ever",l2:"✅ No data collected: no account, no tracking, no photo uploaded. Recognition happens on the phone.",l3:"✅ Parents' area protected by a grown-up question",l4:"✅ Made for kids who can't read yet: big buttons, a talking mascot",l5:"✅ Designed for more time outside than on screen",
 px:"🎁 <b>15 minutes of free hunting every week</b> (refilled every Monday). For unlimited hunting: <b>a single purchase</b>, no subscription, in the parents' area. The collection, the mascot and the guide always stay available.",
