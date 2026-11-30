@@ -32,7 +32,7 @@ summary{font-weight:800;cursor:pointer}
 table.k{border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #2e5e3e10;margin:12px 0}
 table.k td,table.k th{padding:10px 18px;text-align:center;border-bottom:1px solid #eee}table.k th{background:var(--clair)}
 footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{display:none}.btn.alt{margin-left:0}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{display:none}.btn.alt{margin-left:0}table.k td,table.k th{padding:8px 6px}}
 /* Calculateur */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.calc{grid-template-columns:1fr}}
@@ -40,7 +40,8 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 .calc label{display:block;font-weight:700;margin:14px 0 6px}.calc label:first-child{margin-top:0}
 .calc input,.calc select{font:inherit;padding:10px 12px;border:2px solid #cfd8cf;border-radius:12px;width:100%;background:#fff}
 .calc .ligne{display:flex;gap:8px}.calc .ligne>*{flex:1;min-width:0}
-.calc .hs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.calc .hs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.calc input,.calc select{min-width:0}
+.tab{overflow-x:auto;max-width:100%}
 .calc .aide{font-size:.85rem;color:#567;margin:4px 0 0}
 .res{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 20px #2e5e3e15;text-align:center}
 .res .vol{font-size:3.6rem;font-weight:900;line-height:1}.res .u{font-size:1.3rem;font-weight:700}
@@ -100,7 +101,7 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <section id="stere" class="bande"><h2 data-i="t4">Stère ou m³ ?</h2>
 <p data-i="sp1">Le stère, c'est 1 m³ de bûches de 1 m bien rangées. Mais recoupées en 50, 33 ou 25 cm, les bûches se tassent : la même quantité de bois prend moins de place. C'est pour ça qu'un « stère » de bûches de 33 cm ne remplit qu'environ 0,7 m³.</p>
 <p data-i="sp2">Aujourd'hui, le bois de chauffage se vend au m³ ou au kg : le stère n'est plus une unité de vente légale. Bûchomètre affiche donc le volume en <b>m³ apparents</b>, et l'équivalent en stères seulement à titre indicatif.</p>
-<table class="k"><tr><th data-i="kh1">Longueur des bûches</th><th>1 m</th><th>50 cm</th><th>33 cm</th><th>25 cm</th></tr><tr><td data-i="kh2">m³ apparents pour 1 stère</td><td>1,0</td><td>0,8</td><td>0,7</td><td>0,6</td></tr></table>
+<div class="tab"><table class="k"><tr><th data-i="kh1">Longueur des bûches</th><th>1 m</th><th>50 cm</th><th>33 cm</th><th>25 cm</th></tr><tr><td data-i="kh2">m³ apparents pour 1 stère</td><td>1,0</td><td>0,8</td><td>0,7</td><td>0,6</td></tr></table></div>
 <p class="note" data-i="sp3">Coefficients d'usage couramment publiés, à titre indicatif.</p></section>
 
 <section id="techno"><h2 data-i="t5">La technologie</h2>
