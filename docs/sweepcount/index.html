@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SweepCount — Petit Jardin Studio</title>
+<meta name="description" content="SweepCount : l'appli Android qui compte n'importe quel objet sur une photo. Encadrez 2 exemples, elle compte le reste. Hors ligne, aucune photo envoyée.">
+<style>
+:root{--encre:#1f4e79;--encreclair:#8fb8de;--ambre:#ffb300;--papier:#f7f9fc;--clair:#e8eff7;--texte:#14202b;--sur:#00c853;--verif:#ff6d00;--manuel:#2979ff}
+*{box-sizing:border-box}body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--texte);background:var(--papier)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;position:sticky;top:0;background:#f7f9fcee;backdrop-filter:blur(6px);z-index:9}
+.logo{font-weight:800;font-size:1.2rem;color:var(--encre);text-decoration:none;display:flex;align-items:center;gap:10px}.logo svg{width:34px;height:34px}
+nav a{margin-left:20px;color:var(--texte);text-decoration:none;font-weight:600}
+.lang{cursor:pointer;border:2px solid var(--encre);border-radius:20px;padding:4px 12px;background:none;color:var(--encre);font-weight:700;margin-left:20px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:60px 6vw;background:linear-gradient(180deg,#dde8f4,var(--papier))}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px;line-height:1.1}.hero p{font-size:1.2rem}
+.badge{display:inline-block;background:var(--ambre);padding:6px 14px;border-radius:20px;font-weight:800;margin-bottom:16px}
+.btn{display:inline-block;background:var(--encre);color:#fff;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:800;margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:800}
+.btn.alt{background:none;color:var(--encre);border:2px solid var(--encre);margin-left:8px}
+.visuel{border-radius:30px;overflow:hidden;box-shadow:0 10px 30px #1f4e7930;background:#fff}
+.visuel img{display:block;width:100%;height:auto}
+section{padding:60px 6vw}h2{font-size:2rem;color:var(--encre);margin-top:0}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.carte{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 20px #1f4e7915}.carte .ico{font-size:2.4rem}
+.liste{line-height:1.8;padding-left:1.2em}
+.bande{background:var(--clair);border-radius:30px;margin:0 6vw;font-size:1.1rem}
+.prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:20px 0}
+.offre{background:#fff;border:3px solid var(--clair);border-radius:24px;padding:20px 22px}.offre.top{border-color:var(--ambre)}
+.offre b.p{display:block;font-size:1.8rem;color:var(--encre);margin:6px 0}
+details{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:12px;box-shadow:0 4px 14px #1f4e7910}
+summary{font-weight:800;cursor:pointer}
+table.k{border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #1f4e7910;margin:12px 0;width:100%;max-width:760px}
+table.k td,table.k th{padding:10px 14px;text-align:left;border-bottom:1px solid #eee}table.k th{background:var(--clair)}
+table.k td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.fa td{background:#fff4ec}
+footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8px}
+.note{font-size:.85rem;color:#567}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{display:none}.btn.alt{margin-left:0}}
+/* Démo */
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.demo canvas{width:100%;height:auto;border-radius:20px;box-shadow:0 6px 20px #1f4e7925;cursor:crosshair;touch-action:manipulation;background:#ddd}
+.panneau{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 20px #1f4e7915}
+.total{font-size:4rem;font-weight:900;line-height:1;color:var(--encre)}
+.statut{font-weight:700;margin:6px 0 2px}.vrai{color:#567;margin:0 0 14px}
+.curseur{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#567;margin:14px 0}.curseur input{flex:1}
+.legende{display:flex;flex-wrap:wrap;gap:12px;font-size:.9rem;margin:10px 0}.legende span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px #0003}
+</style></head><body>
+<header><a class="logo" href="../index.html"><svg viewBox="18 18 72 72" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6ca6"/><stop offset="1" stop-color="#13324f"/></linearGradient></defs><rect x="18" y="18" width="72" height="72" rx="18" fill="url(#g)"/><path d="M31,40 V35 Q31,31 35,31 H40 M68,31 H73 Q77,31 77,35 V40 M77,68 V73 Q77,77 73,77 H68 M40,77 H35 Q31,77 31,73 V68" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffb300"><circle cx="43" cy="43" r="4.4"/><circle cx="54" cy="43" r="4.4"/><circle cx="65" cy="43" r="4.4"/><circle cx="43" cy="54" r="4.4"/><circle cx="54" cy="54" r="4.4"/><circle cx="65" cy="54" r="4.4"/></g><g fill="#ffffff73"><circle cx="43" cy="65" r="4.4"/><circle cx="54" cy="65" r="4.4"/><circle cx="65" cy="65" r="4.4"/></g></svg>SweepCount</a>
+<nav><a href="#app" data-i="n1">L'appli</a><a href="#essai" data-i="n2">Essayer</a><a href="#techno" data-i="n3">Technologie</a><a href="#prix" data-i="n4">Prix</a><a href="#faq" data-i="n5">Questions</a><button class="lang" onclick="tl()">EN</button></nav></header>
+
+<div class="hero" id="app"><div><span class="badge" data-i="b">Hors ligne · aucune photo envoyée · sans publicité</span>
+<h1 data-i="h">Montrez 2 exemples, SweepCount compte le reste</h1>
+<p data-i="p">Fers à béton, tubes, godets, vis, comprimés, cartons… Prenez une photo, encadrez un ou deux objets typiques : l'appli trouve tous les objets semblables et donne le total, que vous vérifiez et corrigez d'un tap.</p>
+<a class="btn" href="#faq" data-i="c">Bientôt sur Google Play</a><a class="btn alt" href="#essai" data-i="c2">Essayer en ligne</a></div>
+<div class="visuel"><img id="hero" src="exemple-image-fr.jpg" alt="Photo annotée : chaque objet compté porte un point" data-i="ha" data-attr="alt"></div></div>
+
+<section><h2 data-i="t1">Trois gestes, un total</h2><div class="cartes">
+<div class="carte"><div class="ico">📷</div><h3 data-i="k1">1. Je prends la photo</h3><p data-i="k1p">De face, objets bien visibles. Ou j'importe une photo de la galerie.</p></div>
+<div class="carte"><div class="ico">🔲</div><h3 data-i="k2">2. J'encadre 2 exemples</h3><p data-i="k2p">Au doigt, autour d'un ou deux objets typiques. Un cadre mal placé se déplace ou se redimensionne.</p></div>
+<div class="carte"><div class="ico">✅</div><h3 data-i="k3">3. Je vérifie</h3><p data-i="k3p">Un point sur chaque objet, le total en gros. Les points orange sont à vérifier ; un tap ajoute un oubli ou retire une erreur.</p></div></div></section>
+
+<section id="essai" class="bande"><h2 data-i="t2">Essayez</h2>
+<p data-i="ep">Cette photo a été comptée par le vrai modèle de l'appli, à partir des deux exemples encadrés en jaune. Bougez le curseur de sensibilité, puis touchez la photo : un tap sur un point le retire, ailleurs il ajoute un objet. C'est exactement ce que fait l'appli.</p>
+<div class="demo"><canvas id="cv" width="1200" height="900" role="img" aria-label="Photo de démonstration avec les objets comptés" data-i="cva" data-attr="aria-label"></canvas>
+<div class="panneau" aria-live="polite"><div class="total" id="tot">–</div><p class="statut" id="st"></p><p class="vrai" id="vr"></p>
+<div class="curseur"><span data-i="s1">Strict</span><input id="sens" type="range" min="-1" max="1" step="0.1" value="0" aria-label="Sensibilité" data-i="sa" data-attr="aria-label"><span data-i="s2">Sensible</span></div>
+<div class="legende"><span style="--c:var(--sur)" data-i="l1">sûr</span><span style="--c:var(--verif)" data-i="l2">à vérifier</span><span style="--c:var(--manuel)" data-i="l3">ajouté</span></div>
+<button class="btn alt" style="margin:8px 0 0" onclick="demoReset()" data-i="rz">Recommencer</button>
+<p class="note" data-i="dn">Image de démonstration générée par ordinateur. Le calcul se fait dans votre navigateur, rien n'est envoyé.</p></div></div></section>
+
+<section><h2 data-i="t3">Des preuves à partager</h2>
+<p data-i="xp">Chaque comptage s'enregistre avec un nom, une étiquette (chantier, client, lot) et une note. Il s'exporte en image annotée, en tableau CSV pour Excel, ou en rapport PDF d'une page.</p>
+<p><a class="btn" id="pdf" href="exemple-rapport-fr.pdf" data-i="pdf">📄 Voir un exemple de rapport PDF</a><a class="btn alt" id="jpg" href="exemple-image-fr.jpg" data-i="jpg">🖼️ Image annotée</a></p></section>
+
+<section id="techno"><h2 data-i="t4">La technologie</h2>
+<ul class="liste" data-i="tl"><li><b>Tout sur le téléphone</b> : l'intelligence artificielle tourne dans l'appli, sans réseau. Aucune photo n'est envoyée, il n'y a pas de compte.</li><li><b>Des objets petits comme grands</b> : la photo est mise à l'échelle des exemples, puis découpée en tuiles si les objets sont petits (fers à béton, comprimés).</li><li><b>Un seuil qui s'adapte</b> : il se règle sur vos exemples, qui doivent tous être retrouvés ; le curseur de sensibilité l'ajuste ensuite.</li><li><b>Vous gardez la main</b> : points « à vérifier » en orange, ajout et retrait d'un tap, zone à compter, annuler et rétablir. Le total affiché dit s'il est automatique ou corrigé.</li></ul>
+<h3 data-i="hh">Nos chiffres, honnêtement</h3>
+<p data-i="hp">La version actuelle utilise un modèle <b>sans entraînement spécifique</b> : un réseau de vision reconnu (MobileNetV4) qui compare chaque endroit de la photo à vos exemples. Voici ce qu'il donne sur des images de test générées par ordinateur.</p>
+<table class="k"><tr><th data-i="th1">Scène de test</th><th data-i="th2">Vrai nombre</th><th data-i="th3">Compté</th><th data-i="th4">Erreur</th></tr>
+<tr><td data-i="r1">Pilules</td><td class="n">150</td><td class="n">156</td><td class="n">4,0 %</td></tr>
+<tr><td data-i="r2">Disques qui se touchent</td><td class="n">200</td><td class="n">203</td><td class="n">1,5 %</td></tr>
+<tr><td data-i="r3">Petits objets (16 px), 12 tuiles</td><td class="n">400</td><td class="n">402</td><td class="n">0,5 %</td></tr>
+<tr class="fa"><td data-i="r4">Comprimés mêlés à des gélules de même couleur</td><td class="n">60</td><td class="n">83</td><td class="n">38 %</td></tr>
+<tr class="fa"><td data-i="r5">Rondelles mêlées à des disques pleins</td><td class="n">50</td><td class="n">100</td><td class="n">100 %</td></tr></table>
+<p data-i="hq">Ce qui marche bien : des objets identiques, posés sur un fond qui ne leur ressemble pas. Ce qui ne marche pas encore : les « faux amis », des objets presque identiques à ceux qu'on veut compter (lignes en orange) — ils sont comptés aussi, il faut les retirer à la main.</p>
+<p data-i="hr">Avant la sortie, nous entraînons un modèle dédié au comptage et le mesurons sur <b>60 vraies photos</b> dans 6 domaines (fers et tubes, bois empilé, plants en plaque, petites pièces, comprimés, cartons). Objectif : moins de 3 % d'erreur médiane sans correction. Les résultats seront publiés ici, y compris les domaines où il échoue.</p></section>
+
+<section id="prix" class="bande"><h2 data-i="t5">Prix prévus</h2>
+<p data-i="pp">Pas de publicité, pas de piège à l'abonnement : le prix et le renouvellement sont écrits en clair, et l'on résilie depuis Google Play.</p>
+<div class="prix">
+<div class="offre"><span data-i="o1">Gratuit</span><b class="p">0 €</b><span data-i="o1p">Comptage illimité à l'écran, 10 exports offerts, 1 preset.</span></div>
+<div class="offre"><span data-i="o2">Pro mensuel</span><b class="p">3,99 €</b><span data-i="o2p">Exports et presets illimités, historique complet.</span></div>
+<div class="offre top"><span data-i="o3">Pro annuel</span><b class="p">24,99 €</b><span data-i="o3p">Idem, avec 7 jours d'essai gratuit.</span></div>
+<div class="offre"><span data-i="o4">Pro à vie</span><b class="p">49,99 €</b><span data-i="o4p">Idem, en un seul achat.</span></div></div>
+<p class="note" data-i="pn">Prix indicatifs, susceptibles d'évoluer avant la sortie.</p></section>
+
+<section id="faq"><h2 data-i="t6">Questions fréquentes</h2>
+<details><summary data-i="q1">Mes photos sont-elles envoyées quelque part ?</summary><p data-i="a1">Non. Le comptage se fait entièrement sur le téléphone, sans réseau. Les photos et les comptages restent dans l'espace privé de l'appli ; un export ne quitte le téléphone que si vous choisissez de le partager.</p></details>
+<details><summary data-i="q2">Que peut-on compter ?</summary><p data-i="a2">N'importe quel objet répété : fers à béton et tubes vus en bout, planches, godets et plaques de semis, vis et écrous, comprimés, cartons sur palette… Plus les objets se ressemblent entre eux et se distinguent du fond, plus le résultat est juste.</p></details>
+<details><summary data-i="q3">Le total est-il fiable ?</summary><p data-i="a3">C'est un comptage assisté : l'appli propose, vous validez. Les points peu sûrs sont en orange, et vous corrigez d'un tap. Le rapport précise toujours « comptage assisté par IA, vérifié par l'utilisateur ».</p></details>
+<details><summary data-i="q4">Sur quels téléphones ?</summary><p data-i="a4">Android 8 ou plus récent, avec un appareil photo. Pas encore sur iPhone.</p></details>
+<details><summary data-i="q5">Et pour une scène trop grande pour une photo ?</summary><p data-i="a5">Le comptage en balayant la scène avec la caméra, chaque objet compté une seule fois, est prévu dans une prochaine version.</p></details>
+<p><span data-i="ct">Contact :</span> <a href="mailto:contact.petitjardinstudio@gmail.com">contact.petitjardinstudio@gmail.com</a></p></section>
+
+<footer>© 2026 Petit Jardin Studio · <a href="../index.html" data-i="ac">Nos applis</a> · <a href="../mentions-legales.html" data-i="ml">Mentions légales</a> · <a href="confidentialite.html" data-i="pv">Confidentialité</a></footer>
+<script>
+const en={n1:"The app",n2:"Try it",n3:"Technology",n4:"Pricing",n5:"FAQ",b:"Works offline · no photo uploaded · no ads",h:"Show 2 examples, SweepCount counts the rest",p:"Rebar, pipes, plant pots, screws, pills, boxes… Take a photo, draw a box around one or two typical objects: the app finds every similar object and gives the total, which you check and correct with a tap.",c:"Coming soon on Google Play",c2:"Try it online",ha:"Annotated photo: every counted object has a dot",
+t1:"Three steps, one total",k1:"1. Take the photo",k1p:"Face on, objects clearly visible. Or import a photo from your gallery.",k2:"2. Box 2 examples",k2p:"With your finger, around one or two typical objects. A misplaced box can be moved or resized.",k3:"3. Check",k3p:"A dot on every object, the total in big digits. Orange dots are worth a look; a tap adds a missed object or removes a mistake.",
+t2:"Try it",ep:"This photo was counted by the app's real model, from the two examples boxed in yellow. Move the sensitivity slider, then tap the photo: tapping a dot removes it, tapping elsewhere adds an object. That is exactly what the app does.",cva:"Demo photo with the counted objects",s1:"Strict",s2:"Sensitive",sa:"Sensitivity",l1:"sure",l2:"to check",l3:"added",rz:"Start over",dn:"Computer-generated demo image. The calculation runs in your browser; nothing is sent.",
+t3:"Proof you can share",xp:"Every count is saved with a name, a tag (job site, customer, batch) and a note. Export it as an annotated image, a CSV table for Excel, or a one-page PDF report.",pdf:"📄 See a sample PDF report",jpg:"🖼️ Annotated image",
+t4:"The technology",tl:"<li><b>Everything on the phone</b>: the AI runs inside the app, offline. No photo is uploaded and there is no account.</li><li><b>Small objects and large ones</b>: the photo is scaled to your examples, then split into tiles when objects are small (rebar, pills).</li><li><b>A threshold that adapts</b>: it is set from your examples, which must all be found; the sensitivity slider then fine-tunes it.</li><li><b>You stay in control</b>: orange dots to check, add and remove with a tap, an area to count, undo and redo. The total says whether it is automatic or corrected.</li>",
+hh:"Our numbers, honestly",hp:"The current version uses a model <b>without counting-specific training</b>: a well-known vision network (MobileNetV4) that compares every spot of the photo with your examples. Here is what it does on computer-generated test images.",th1:"Test scene",th2:"True count",th3:"Counted",th4:"Error",r1:"Pills",r2:"Touching discs",r3:"Small objects (16 px), 12 tiles",r4:"Round tablets mixed with capsules of the same colour",r5:"Washers mixed with solid discs",
+hq:"What works well: identical objects on a background that does not look like them. What does not work yet: “look-alikes”, objects almost identical to the ones you want to count (orange rows) — they get counted too and must be removed by hand.",hr:"Before release, we are training a model dedicated to counting and measuring it on <b>60 real photos</b> across 6 areas (rebar and pipes, stacked timber, plant trays, small parts, pills, boxes). Goal: under 3% median error with no correction. Results will be published here, including the areas where it fails.",
+t5:"Planned pricing",pp:"No ads, no subscription trap: price and renewal are written in plain words, and you cancel from Google Play.",o1:"Free",o1p:"Unlimited on-screen counting, 10 free exports, 1 preset.",o2:"Pro monthly",o2p:"Unlimited exports and presets, full history.",o3:"Pro yearly",o3p:"Same, with a 7-day free trial.",o4:"Pro lifetime",o4p:"Same, as a one-time purchase.",pn:"Indicative prices, which may change before release.",
+t6:"FAQ",q1:"Are my photos sent anywhere?",a1:"No. Counting happens entirely on the phone, offline. Photos and counts stay in the app's private storage; an export only leaves the phone if you choose to share it.",q2:"What can it count?",a2:"Any repeated object: rebar and pipes seen end-on, planks, plant pots and seed trays, screws and nuts, pills, boxes on a pallet… The more the objects look alike and stand out from the background, the more accurate the result.",q3:"Is the total reliable?",a3:"It is assisted counting: the app suggests, you confirm. Uncertain dots are orange and you correct them with a tap. The report always states “AI-assisted count, checked by the user”.",q4:"Which phones?",a4:"Android 8 or newer, with a camera. Not on iPhone yet.",q5:"What about a scene too large for one photo?",a5:"Counting by sweeping the scene with the camera, each object counted once, is planned for a future version.",
+ct:"Contact:",ac:"Our apps",ml:"Legal notice",pv:"Privacy"};
+const fr={};document.querySelectorAll("[data-i]").forEach(e=>fr[e.dataset.i]=e.dataset.attr?e.getAttribute(e.dataset.attr):e.innerHTML);var cur="fr";
+function tl(){cur=cur=="fr"?"en":"fr";const d=cur=="fr"?fr:en;document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v===undefined)return;if(e.dataset.attr)e.setAttribute(e.dataset.attr,v);else e.innerHTML=v});["hero","jpg"].forEach(id=>{const e=document.getElementById(id);e[id=="hero"?"src":"href"]="exemple-image-"+cur+".jpg"});document.getElementById("pdf").href="exemple-rapport-"+cur+".pdf";document.documentElement.lang=cur;document.querySelector(".lang").textContent=cur=="fr"?"EN":"FR";window.demoRender&&demoRender()}
+if(navigator.language&&!navigator.language.startsWith("fr"))tl();
+</script>
+<script src="demo.js"></script></body></html>
