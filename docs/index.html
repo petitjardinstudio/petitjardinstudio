@@ -56,7 +56,7 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <g fill="#fff" stroke="#ff9800" stroke-width="4"><circle cx="60" cy="272" r="8"/><circle cx="420" cy="272" r="8"/><circle cx="240" cy="112" r="7"/></g>
 <rect x="152" y="292" width="176" height="40" rx="20" fill="#1f2a22e6"/><text x="240" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff">1,01 m³</text></svg></div>
 <div class="txt"><div class="pour" data-i="a2f">Pour la maison</div><h2 data-i="a2">🪵 Bûchomètre</h2>
-<p data-i="a2p">Vérifiez votre livraison de bois de chauffage en 30 secondes : le volume en m³ avec la caméra, comparé à votre commande.</p>
+<p data-i="a2p">Vérifiez votre livraison de bois de chauffage : le volume estimé en m³ avec la caméra, avec sa marge d'erreur, comparé à votre commande.</p>
 <span class="go" data-i="go">Découvrir →</span></div></a>
 
 <a class="app sweep" href="sweepcount/">
@@ -66,7 +66,7 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <span class="go" data-i="go">Découvrir →</span></div></a>
 </main>
 
-<div class="promesse"><span data-i="v1">🚫 Sans publicité</span><span data-i="v2">🔒 Aucune donnée collectée</span><span data-i="v3">📴 Fonctionne hors ligne</span><span data-i="v4">💶 Achat unique, sans abonnement</span></div>
+<div class="promesse"><span data-i="v1">🚫 Sans publicité</span><span data-i="v2">🔒 Aucune donnée collectée</span><span data-i="v3">📴 Fonctionne hors ligne</span><span data-i="v4">💶 Prix clair, pas d'abonnement caché</span></div>
 
 <footer>© 2026 Petit Jardin Studio · <a href="mentions-legales.html" data-i="ml">Mentions légales</a> · <a href="mailto:contact.petitjardinstudio@gmail.com">contact.petitjardinstudio@gmail.com</a></footer>
 <script>
@@ -75,9 +75,9 @@ if(["#app","#essaie","#ou","#faux-amis","#techno","#histoire","#parents","#teste
   location.replace("trefles/"+(location.hash=="#tester"?"#testeurs":location.hash));
 const en={tt:"🍀 <b>Clover Hunter</b> is looking for testers before its Google Play release: an Android phone and a bit of lawn are all you need.",tb:"Become a tester →",h:"Simple apps that do one thing and do it well",p:"Every app runs on the phone, with no account, no ads, and sends no data.",
 a1i:"Hand holding a four-leaf clover",a1f:"For kids",a1:"🍀 Clover Hunter",a1p:"The screen that sends kids outside: they go hunting for four-leaf clovers, and the camera helps them find one.",
-a2f:"For the home",a2:"🪵 Woodpile Meter",a2p:"Check your firewood delivery in 30 seconds: the volume in m³ with your camera, compared with your order.",
+a2f:"For the home",a2:"🪵 Woodpile Meter",a2p:"Check your firewood delivery: the estimated volume in m³ with your camera, with its margin of error, compared with your order.",
 a3i:"Objects counted automatically on a photo",a3f:"For work",a3p:"Show 2 examples, SweepCount counts the rest: rebar, pipes, screws, boxes… on a single photo.",
-go:"Discover →",v1:"🚫 No ads",v2:"🔒 No data collected",v3:"📴 Works offline",v4:"💶 One-time purchase, no subscription",ml:"Legal notice"};
+go:"Discover →",v1:"🚫 No ads",v2:"🔒 No data collected",v3:"📴 Works offline",v4:"💶 Clear pricing, no hidden subscription",ml:"Legal notice"};
 const fr={};document.querySelectorAll("[data-i]").forEach(e=>fr[e.dataset.i]=e.dataset.attr?e.getAttribute(e.dataset.attr):e.innerHTML);var cur="fr";
 function tl(){cur=cur=="fr"?"en":"fr";const d=cur=="fr"?fr:en;document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v===undefined)return;if(e.dataset.attr)e.setAttribute(e.dataset.attr,v);else e.innerHTML=v});const s=document.querySelector(".sweep img");if(s)s.src="sweepcount/exemple-image-"+cur+".jpg";document.documentElement.lang=cur;document.querySelector(".lang").textContent=cur=="fr"?"EN":"FR"}
 if(navigator.language&&!navigator.language.startsWith("fr"))tl();
