@@ -1,7 +1,7 @@
 // Démo SweepCount : vous encadrez vos exemples, le navigateur compte comme l'appli.
 // Les caractéristiques de la photo (réseau de vision du modèle v0) sont précalculées
 // (demo/features.bin, 8 bits) ; tout le reste suit lib/core/counting et le moteur de l'appli :
-// gabarits 3 × 3 des exemples + gabarit moyen, corrélation, fond ramené à 0, seuil
+// gabarits 3 × 3 des exemples + gabarit moyen s'ils se ressemblent (v0.1), corrélation, fond ramené à 0, seuil
 // auto-calibré (exemples tous retrouvés), pics 3 × 3, doublons supprimés dans 0,5 × le plus
 // petit côté des exemples, curseur ± 40 %, points « à vérifier » sous 1,3 × le seuil.
 (function () {
@@ -91,10 +91,17 @@
     removed = []; added = [];
     if (!boxes.length) { map = null; auto = []; return render(); }
     const temps = boxes.map(b => template(b.x + b.w / 2, b.y + b.h / 2));
-    const mean = new Float32Array(temps[0].length);
-    for (const t of temps) for (let k = 0; k < t.length; k++) mean[k] += t[k] / temps.length;
-    normCells(mean);
-    const raw = correlate([...temps, mean]);
+    // v0.1 : gabarit moyen seulement si les exemples se ressemblent deux à deux.
+    const sim = (a, b) => { let s = 0; for (let k = 0; k < a.length; k++) s += a[k] * b[k]; return s / 9; };
+    const similar = temps.every((a, i) => temps.slice(i + 1).every(b => sim(a, b) >= 0.6));
+    const protos = [...temps];
+    if (similar) {
+      const mean = new Float32Array(temps[0].length);
+      for (const t of temps) for (let k = 0; k < t.length; k++) mean[k] += t[k] / temps.length;
+      normCells(mean);
+      protos.push(mean);
+    }
+    const raw = correlate(protos);
     const bg = median(raw), span = 1 - bg;
     map = raw.map(v => span <= 0 ? 0 : Math.min(1, Math.max(0, (v - bg) / span)));
     const st = M.stride, exScores = boxes.map(b => {
