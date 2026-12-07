@@ -29,11 +29,13 @@
       ord: (q, e) => `Commandé : ${q}, soit ${e} m³ attendus`, dev: "Écart : ",
       ok: "Livraison conforme à la commande.", warn: "Écart notable : vérifiez la longueur des bûches et le nombre de rangées, puis mesurez à nouveau.",
       bad: "Écart important : mesurez à nouveau ; s'il se confirme, parlez-en au vendeur.",
+      unsure: "Impossible de conclure : cet écart peut venir de l'erreur de mesure.",
       pm: "Prix au m³ : ", err: "Saisissez une longueur et au moins une hauteur (entre 0,05 et 3 m).", pct: v => v + " %" },
     en: { st1: "stere", stN: "steres", eq: "Equivalent: ", eqn: " (customary conversion, not legal)",
       ord: (q, e) => `Ordered: ${q}, i.e. ${e} m³ expected`, dev: "Difference: ",
       ok: "Delivery matches the order.", warn: "Noticeable difference: check the log length and number of rows, then measure again.",
       bad: "Large difference: measure again; if it is confirmed, talk to the seller.",
+      unsure: "Cannot conclude: this difference may come from measurement error.",
       pm: "Price per m³: ", err: "Enter a length and at least one height (between 0.05 and 3 m).", pct: v => v + "%" },
   };
 
@@ -58,7 +60,7 @@
 
   function calc() {
     const t = T[lang()];
-    $("hl").textContent = `${f(1.01)} m³ ± ${t.pct(5)}`;
+    $("hl").textContent = `≈ ${f(1.01)} m³`;
     const L = num($("L").value);
     const hs = [...document.querySelectorAll("#cf .hs input")].map(i => num(i.value)).filter(v => v !== null);
     const ok = L !== null && L >= 0.2 && L <= 50 && hs.length > 0 && hs.every(h => h >= 0.05 && h <= 3);
@@ -75,8 +77,11 @@
     const q = num($("q").value), unit = $("qu").value, e = $("re");
     if (q !== null && q > 0) {
       const exp = unit === "stere" ? q * kk : q, dev = (V - exp) / exp, a = Math.abs(dev);
-      const col = a <= 0.10 + 1e-9 ? "var(--ok)" : a <= 0.20 + 1e-9 ? "var(--warn)" : "var(--bad)";
-      const msg = a <= 0.10 + 1e-9 ? t.ok : a <= 0.20 + 1e-9 ? t.warn : t.bad;
+      // Écart le plus proche de zéro encore compatible avec la marge de 5 %.
+      const near = Math.abs((1 + dev) * (dev < 0 ? 1.05 : 0.95) - 1);
+      const sure = dev < 0 ? (1 + dev) * 1.05 - 1 < -0.10 - 1e-9 : (1 + dev) * 0.95 - 1 > 0.10 + 1e-9;
+      const [col, msg] = sure ? (near > 0.20 + 1e-9 ? ["var(--bad)", t.bad] : ["var(--warn)", t.warn])
+        : a <= 0.10 + 1e-9 ? ["var(--ok)", t.ok] : ["#546e7a", t.unsure];
       const d = Math.round(dev * 1000) / 10, sign = d > 0 ? "+" : d < 0 ? "−" : "";
       const qs = unit === "stere" ? steres(q) : `${f(q)} m³`;
       e.style.background = col; e.style.display = "block";
