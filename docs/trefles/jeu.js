@@ -21,6 +21,9 @@
       appNoneOk: "🍀 L'appli ne s'est pas fait avoir non plus : pas de cadre doré.",
       appNoneDoubt: "Elle hésite un peu et affiche « ❓ À vérifier » sans faire la fête : c'est l'enfant qui compte les feuilles.",
       appNoneBad: "Oups, l'appli s'est fait avoir ici : c'est pour ça que l'enfant compte toujours les feuilles !",
+      appWarn: "Et elle prévient : « Attention, je crois voir un faux ami ! »",
+      appNoWarn: "Mais sur cette photo, elle ne l'a pas reconnu comme faux ami : pas d'avertissement.",
+      warn: "⚠️ Attention, je crois voir un faux ami ! Compte bien ses feuilles.",
       fake: "un faux ami", doubt: "❓ À vérifier", gold: "🍀 ★★★", credit: "Photo : ",
       end: "Bravo, tu as vu toutes les photos ! Et maintenant, dehors !"
     },
@@ -37,6 +40,9 @@
       appNoneOk: "🍀 The app wasn't fooled either: no golden frame.",
       appNoneDoubt: "It hesitates a little and shows “❓ Check it” without celebrating: the child counts the leaves.",
       appNoneBad: "Oops, the app was fooled here: that's why the child always counts the leaves!",
+      appWarn: "And it warns: “Careful, I think I see a look-alike!”",
+      appNoWarn: "But on this photo it didn't recognise it as a look-alike: no warning.",
+      warn: "⚠️ Careful, I think I see a look-alike! Count its leaves carefully.",
       fake: "a look-alike", doubt: "❓ Check it", gold: "🍀 ★★★", credit: "Photo: ",
       end: "Well done, you've seen all the photos! Now, go outside!"
     }
@@ -92,6 +98,7 @@
       if (none) {
         m += " " + (d.gold.length ? t.appNoneBad : t.appNoneOk);
         if (!d.gold.length && d.doubt.length) m += " " + t.appNoneDoubt;
+        if (!d.gold.length) m += " " + (d.faux_ami ? t.appWarn : t.appNoWarn);
       } else {
         m += " " + (d.gt.some((g) => d.gold.some((b) => hit(b, g))) ? t.appok : t.appmiss);
         if (d.gold.some((b) => !d.gt.some((g) => hit(b, g)))) m += " " + t.appfa;
@@ -111,6 +118,12 @@
     d.gold.forEach((b) => box(b, "or", t.gold));
     d.doubt.forEach((b) => box(b, "dt", t.doubt));
     if (d.kind !== "none" && !d.gt.some((g) => d.gold.some((b) => hit(b, g)))) d.gt.forEach((b) => box(b, "gt"));
+    if (d.faux_ami) { // l'avertissement de l'app, comme sous la bulle de Trèflou
+      const w = document.createElement("div");
+      w.className = "bx warn";
+      w.textContent = t.warn;
+      cad.appendChild(w);
+    }
     texts();
   }
   cad.addEventListener("click", (e) => {
