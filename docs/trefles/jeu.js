@@ -23,7 +23,7 @@
       appNoneBad: "Oups, l'appli s'est fait avoir ici : c'est pour ça que l'enfant compte toujours les feuilles !",
       appWarn: "Et elle prévient : « Attention, je crois voir un faux ami ! »",
       appNoWarn: "Mais sur cette photo, elle ne l'a pas reconnu comme faux ami : pas d'avertissement.",
-      warn: "⚠️ Attention, je crois voir un faux ami ! Compte bien ses feuilles.",
+      warn: "⚠️ Attention, je crois voir un faux ami ! Vérifie bien : est-ce vraiment du trèfle ?",
       fake: "un faux ami", doubt: "❓ À vérifier", gold: "🍀 ★★★", credit: "Photo : ",
       end: "Bravo, tu as vu toutes les photos ! Et maintenant, dehors !"
     },
@@ -42,7 +42,7 @@
       appNoneBad: "Oops, the app was fooled here: that's why the child always counts the leaves!",
       appWarn: "And it warns: “Careful, I think I see a look-alike!”",
       appNoWarn: "But on this photo it didn't recognise it as a look-alike: no warning.",
-      warn: "⚠️ Careful, I think I see a look-alike! Count its leaves carefully.",
+      warn: "⚠️ Careful, I think I see a look-alike! Check closely: is it really clover?",
       fake: "a look-alike", doubt: "❓ Check it", gold: "🍀 ★★★", credit: "Photo: ",
       end: "Well done, you've seen all the photos! Now, go outside!"
     }
