@@ -52,6 +52,22 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 .res .err{color:var(--bad);font-weight:700}
 .note{font-size:.85rem;color:#567}
 #suivi .cartes{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#exemples{padding-top:40px}#exemples>h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:6px}
+.sous{text-align:center;margin:0 0 36px;font-size:1.15rem}
+.histoire{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border-radius:36px;padding:42px 5vw;margin-bottom:28px;background:#fff;box-shadow:0 14px 40px #2e5e3e1c}
+.histoire>*{min-width:0}
+.histoire.h2c{background:linear-gradient(135deg,#f6e7cf,#fbf3e6)}.histoire.h3c{background:linear-gradient(135deg,#e4efe5,#f3f8f2)}.histoire.h4c{background:linear-gradient(135deg,#2e5e3e,#1f4430);color:#fff}
+.histoire:nth-of-type(even) .scene{order:-1}
+.moment{display:inline-block;background:var(--boisclair);color:var(--texte);border-radius:20px;padding:6px 14px;font-weight:800}
+.histoire h3{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:14px 0 10px;line-height:1.15}.histoire p{font-size:1.12rem;line-height:1.6}
+.chiffre{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:900;line-height:1;color:var(--bois);margin:18px 0 4px}.h4c .chiffre{color:var(--boisclair)}
+.scene{display:flex;justify-content:center}
+.grand{width:min(260px,72vw);border:11px solid #1f2a22;border-radius:42px;overflow:hidden;box-shadow:0 24px 50px #0004;background:#fff;transform:rotate(-2deg);transition:transform .25s}
+.histoire:nth-of-type(even) .grand{transform:rotate(2deg)}.histoire:hover .grand{transform:rotate(0) scale(1.03)}
+.grand img{display:block;width:100%}
+.h4c .btn.alt,.histoire .btn.alt{margin-left:0}
+@media(max-width:800px){.histoire{grid-template-columns:1fr;padding:30px 22px;gap:24px}.histoire .scene,.histoire:nth-of-type(even) .scene{order:2}}
+@media(prefers-reduced-motion:reduce){.grand{transition:none}}
 .usages{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 6vw 0}
 @media(max-width:800px){.usages{grid-template-columns:1fr}}
 .usage{display:block;background:#fff;border-radius:28px;padding:26px 28px;box-shadow:0 10px 30px #2e5e3e20;text-decoration:none;color:inherit;border-top:8px solid var(--sapin)}
@@ -60,12 +76,12 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 .usage.suivi .num{background:var(--bois)}
 .usage h2{margin:12px 0 6px;font-size:1.6rem}.usage p{margin:0 0 12px}.usage b.go{color:var(--sapin)}
 </style></head><body>
-<header><a class="logo" href="../index.html">🪵 Petit Jardin Studio</a><nav><a href="#verifier" data-i="n1">Vérifier</a><a href="#suivi" data-i="n6">Suivre</a><a href="#prix" data-i="t7">Le prix</a><a href="#faq" data-i="n5">Questions</a><button class="lang" onclick="tl()">EN</button></nav></header>
+<header><a class="logo" href="../index.html">🪵 Petit Jardin Studio</a><nav><a href="#exemples" data-i="n0">Exemples</a><a href="#verifier" data-i="n1">Vérifier</a><a href="#suivi" data-i="n6">Suivre</a><a href="#prix" data-i="t7">Le prix</a><a href="#faq" data-i="n5">Questions</a><button class="lang" onclick="tl()">EN</button></nav></header>
 
 <div class="hero" id="app"><div><span class="badge" data-i="b">Sans publicité · aucune donnée collectée</span>
 <h1 data-i="h">Vérifiez votre livraison. Suivez votre bois tout l'hiver.</h1>
 <p data-i="p">Bûchomètre sert à deux choses : savoir si le bois livré correspond à votre commande, puis suivre ce que vous brûlez pour commander la bonne quantité l'an prochain.</p>
-<a class="btn" href="mailto:contact.petitjardinstudio@gmail.com?subject=Pr%C3%A9venez-moi%20%C3%A0%20la%20sortie%20%3A%20B%C3%BBchom%C3%A8tre" data-i="c">Prévenez-moi à la sortie</a><a class="btn alt" href="#verifier" data-i="c2">Comment ça marche</a></div>
+<a class="btn" href="mailto:contact.petitjardinstudio@gmail.com?subject=Pr%C3%A9venez-moi%20%C3%A0%20la%20sortie%20%3A%20B%C3%BBchom%C3%A8tre" data-i="c">Prévenez-moi à la sortie</a><a class="btn alt" href="#exemples" data-i="c2">Voir des exemples</a></div>
 <div class="visuel" role="img" aria-label="Pile de bûches mesurée en réalité augmentée" data-i="va" data-attr="aria-label">
 <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="cerne" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f0cf9c"/><stop offset=".6" stop-color="#e0ac6c"/><stop offset="1" stop-color="#b8834a"/></radialGradient></defs>
@@ -75,6 +91,35 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <g fill="#fff" stroke="#ff9800" stroke-width="4"><circle cx="60" cy="272" r="8"/><circle cx="420" cy="272" r="8"/><circle cx="90" cy="125" r="7"/><circle cx="240" cy="112" r="7"/><circle cx="390" cy="133" r="7"/></g>
 <rect x="152" y="292" width="176" height="40" rx="20" fill="#1f2a22e6"/><text x="240" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff" id="hl">≈ 1,01 m³</text>
 </svg></div></div>
+
+<section id="exemples"><h2 data-i="x0">Bûchomètre, dans la vraie vie</h2>
+<p class="sous" data-i="x00">Quatre moments d'un hiver au coin du feu.</p>
+
+<article class="histoire"><div><span class="moment" data-i="a1">🚚 Octobre, le camion vient de partir</span>
+<h3 data-i="a2">« J'ai commandé 5 stères. Ils sont là ? »</h3>
+<p data-i="a3">Le bois est rangé en deux piles. On les mesure l'une après l'autre, à la caméra ou au mètre : l'appli les additionne et compare le total à la commande.</p>
+<div class="chiffre">−18 %</div><p data-i="a4">2,86 m³ mesurés pour 3,50 m³ attendus. L'appli conseille de vérifier la longueur des bûches avant de conclure.</p></div>
+<div class="scene"><div class="grand"><img data-src="img/ecart" src="img/ecart-fr.png" alt="Livraison en deux piles avec un écart de 18 %" loading="lazy"></div></div></article>
+
+<article class="histoire h2c"><div><span class="moment" data-i="b1">📄 Le lendemain</span>
+<h3 data-i="b2">« J'en parle au vendeur, preuves à l'appui »</h3>
+<p data-i="b3">La livraison est sur l'écran d'accueil. Un toucher sur l'icône PDF : le rapport reprend le total des deux piles, la marge d'erreur et l'écart. À envoyer par message ou par e-mail.</p>
+<a class="btn alt" id="pdf" href="exemple-rapport-fr.pdf" data-i="pdf">📄 Voir un exemple de rapport PDF</a></div>
+<div class="scene"><div class="grand"><img data-src="img/accueil" src="img/accueil-fr.png" alt="Dernières livraisons avec le bouton du rapport" loading="lazy"></div></div></article>
+
+<article class="histoire h3c"><div><span class="moment" data-i="c1x">🧺 Un soir de janvier</span>
+<h3 data-i="c2x">« Un panier rentré, un toucher »</h3>
+<p data-i="c3x">L'appli s'ouvre sur votre bois. Un bouton pour noter le panier, et vous voyez ce qu'il reste ainsi que la date jusqu'à laquelle vous tenez.</p>
+<div class="chiffre" data-i="c4x">1 toucher</div></div>
+<div class="scene"><div class="grand"><img data-src="img/suivi" src="img/suivi-fr.png" alt="Bois restant et bouton Panier rentré" loading="lazy"></div></div></article>
+
+<article class="histoire h4c"><div><span class="moment" data-i="d1">📊 Avant de repasser commande</span>
+<h3 data-i="d2">« Est-ce que je brûle plus que l'an dernier ? »</h3>
+<p data-i="d3">Le graphique compare vos deux hivers mois par mois et chiffre ce que vous avez brûlé. L'appli vous conseille aussi la quantité à commander pour l'hiver suivant.</p>
+<div class="chiffre">+12 %</div><p data-i="d4">que l'hiver dernier à la même date, dans cet exemple.</p></div>
+<div class="scene"><div class="grand"><img data-src="img/stats" src="img/stats-fr.png" alt="Consommation mois par mois comparée à l'hiver précédent" loading="lazy"></div></div></article>
+
+<p class="note" style="text-align:center" data-i="x9">Situations d'exemple : les écrans sont ceux de l'application, avec des données fictives.</p></section>
 
 <section id="verifier"><h2 data-i="t1">1. Vérifier votre livraison</h2><div class="cartes">
 <div class="carte"><div class="ico">📱</div><h3 data-i="k1">1. Je vise le sol</h3><p data-i="k1p">Placé à 2 m de la pile, on balaie le sol devant elle. Le téléphone le reconnaît et connaît alors l'échelle réelle, sans mètre ni objet de référence.</p></div>
@@ -89,27 +134,17 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 </div>
 </section>
 
-<section><div class="ecrans">
-<figure><div class="tel"><img data-src="img/accueil" src="img/accueil-fr.png" alt="Accueil et dernières livraisons"></div><figcaption data-i="e2">L'accueil</figcaption></figure>
-<figure><div class="tel"><img data-src="img/livraison" src="img/livraison-fr.png" alt="La commande"></div><figcaption data-i="e3">La commande</figcaption></figure>
-<figure><div class="tel"><img data-src="img/resultat" src="img/resultat-fr.png" alt="Le résultat"></div><figcaption data-i="e4">Le résultat</figcaption></figure>
-</div><p style="text-align:center"><a class="btn alt" id="pdf" href="exemple-rapport-fr.pdf" data-i="pdf">📄 Voir un exemple de rapport PDF</a></p></section>
-
 <section id="suivi" class="bande"><h2 data-i="s0">2. Suivre votre consommation</h2>
 <div class="cartes">
 <div class="carte"><div class="ico">🪵</div><h3 data-i="s1">Mes tas</h3><p data-i="s1p">Ajoutez un tas après sa mesure, ou en tapant son volume. Garage, abri, fond du jardin : chacun a sa jauge.</p></div>
 <div class="carte"><div class="ico">🧺</div><h3 data-i="s2">Je note ce que je brûle</h3><p data-i="s2p">Seul le tas entamé est à mettre à jour : un panier rentré, un curseur, une nouvelle mesure ou « terminé ».</p></div>
 <div class="carte"><div class="ico">📅</div><h3 data-i="s3">Je prévois</h3><p data-i="s3p">Après deux semaines : votre rythme, la date jusqu'à laquelle vous tenez et une commande conseillée pour l'hiver prochain. C'est une estimation, qui s'affine au fil de vos relevés.</p></div>
-<div class="carte"><div class="ico">📊</div><h3 data-i="s4">Je vois ma consommation</h3><p data-i="s4p">Le bois brûlé mois par mois, le total de la saison, la comparaison avec la précédente et son coût approximatif si vous avez noté le prix.</p></div>
+<div class="carte"><div class="ico">📊</div><h3 data-i="s4">Je vois ma consommation</h3><p data-i="s4p">Le total brûlé cet hiver. Avec l'achat : le graphique mois par mois, la comparaison avec l'hiver dernier et le coût approximatif si vous avez noté le prix.</p></div>
 </div>
-<p></p><div class="ecrans">
-<figure><div class="tel"><img data-src="img/stats" src="img/stats-fr.png" alt="Consommation mois par mois"></div><figcaption data-i="e8">Ma consommation</figcaption></figure>
-<figure><div class="tel"><img data-src="img/suivi" src="img/suivi-fr.png" alt="Suivi du bois restant et liste des tas"></div><figcaption data-i="e6">Mon bois</figcaption></figure>
-<figure><div class="tel"><img data-src="img/tas" src="img/tas-fr.png" alt="Mise à jour d'un tas"></div><figcaption data-i="e7">Mettre à jour un tas</figcaption></figure>
-</div></section>
+</section>
 
 <section id="prix"><h2 data-i="t7">Le prix</h2>
-<div class="prix" data-i="px">🎁 <b>Gratuit</b> : 3 livraisons mesurées à la caméra (même en plusieurs piles), le mode manuel et l'historique sans limite, le suivi de vos tas et vos statistiques. <b>Un achat unique</b>, sans abonnement ni publicité : mesures illimitées, rapport PDF, date jusqu'à laquelle votre bois tiendra et quantité à commander pour l'hiver prochain.</div>
+<div class="prix" data-i="px">🎁 <b>Gratuit</b> : 3 livraisons mesurées à la caméra (même en plusieurs piles), le mode manuel et l'historique sans limite, le suivi de vos tas, ce qu'il reste et le total brûlé cet hiver. <b>Un achat unique</b>, sans abonnement ni publicité : mesures illimitées, rapport PDF, statistiques mois par mois, date jusqu'à laquelle votre bois tiendra et quantité à commander pour l'hiver prochain.</div>
 </section>
 
 <section id="faq"><h2 data-i="t6">Questions fréquentes</h2>
@@ -144,13 +179,13 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 
 <footer>© 2026 Petit Jardin Studio · <a href="../index.html" data-i="ac">Nos applis</a> · <a href="../mentions-legales.html" data-i="ml">Mentions légales</a> · <a href="confidentialite.html" data-i="pv">Confidentialité</a></footer>
 <script>
-const en={cas:"And in real life?",c1t:"Several stacks",c1p:"Measure them one after another: the app adds them up and compares the total with your order.",c3t:"Stack against a wall",c3p:"Rear corner hidden? Use the log length or type the depth.",c2t:"On a pallet or bearers",c2p:"Enter the support height: it is removed from the volume.",c4t:"Dumped in a heap",c4p:"Stack the wood first: a loose heap cannot be measured reliably.",e8:"My consumption",s4:"I see my consumption",s4p:"Wood burned month by month, the season total, the comparison with the previous one and its approximate cost if you noted the price.",t7:"Price",n1:"Check",n6:"Track",u1t:"Check your delivery",u1p:"The day the wood arrives: the estimated volume with your camera or a tape measure, compared with your order, and a report to show the seller.",u1g:"See how →",u2t:"Track what you burn",u2p:"All winter: what is left, how long it will last, and how much to order next year.",u2g:"See how →",k4:"Long stack or <b>loose</b> wood? Place the pile's corners on the ground and walk around it: the app measures depth too. For loose wood, the stacked equivalent is only indicative.",s0:"2. Track what you burn",s1:"My piles",s1p:"Add a pile after measuring it, or by typing its volume. Garage, shed, back yard: each has its own gauge.",s2:"I log what I burn",s2p:"Only the pile you are using needs updating: a basket brought in, a slider, a new measurement or “finished”.",s3:"I plan ahead",s3p:"After two weeks: your pace, how long you will last and a suggested order for next winter. It is an estimate that improves as you log.",e6:"My wood",e7:"Update a pile",n2:"Calculate",n3:"Stere or m³",n4:"Technology",n5:"FAQ",b:"No ads · no data collected",h:"Check your delivery. Track your wood all winter.",p:"Woodpile Meter does two things: tells you whether the delivered wood matches your order, then tracks what you burn so you order the right amount next year.",c:"Notify me at launch",c2:"How it works",va:"Woodpile measured in augmented reality",
+const en={n0:"Examples",x0:"Woodpile Meter in real life",x00:"Four moments of a winter by the fire.",a1:"🚚 October, the truck has just left",a2:"“I ordered 5 steres. Are they here?”",a3:"The wood is stacked in two piles. Measure them one after another, with the camera or a tape: the app adds them up and compares the total with the order.",a4:"2.86 m³ measured for 3.50 m³ expected. The app advises checking the log length before concluding.",b1:"📄 The next day",b2:"“I talk to the seller, with evidence”",b3:"The delivery is on the home screen. One tap on the PDF icon: the report shows the total of both stacks, the margin of error and the difference. Send it by text or e-mail.",c1x:"🧺 A January evening",c2x:"“One basket in, one tap”",c3x:"The app opens on your wood. One button logs the basket, and you see what is left and how long it will last.",c4x:"1 tap",d1:"📊 Before ordering again",d2:"“Am I burning more than last year?”",d3:"The chart compares your two winters month by month and puts a cost on what you burned. The app also suggests how much to order for next winter.",d4:"more than last winter at the same date, in this example.",x9:"Example situations: the screens are the app's own, with made-up data.",cas:"And in real life?",c1t:"Several stacks",c1p:"Measure them one after another: the app adds them up and compares the total with your order.",c3t:"Stack against a wall",c3p:"Rear corner hidden? Use the log length or type the depth.",c2t:"On a pallet or bearers",c2p:"Enter the support height: it is removed from the volume.",c4t:"Dumped in a heap",c4p:"Stack the wood first: a loose heap cannot be measured reliably.",e8:"My consumption",s4:"I see my consumption",s4p:"The total burned this winter. With the purchase: the month-by-month chart, the comparison with last winter and the approximate cost if you noted the price.",t7:"Price",n1:"Check",n6:"Track",u1t:"Check your delivery",u1p:"The day the wood arrives: the estimated volume with your camera or a tape measure, compared with your order, and a report to show the seller.",u1g:"See how →",u2t:"Track what you burn",u2p:"All winter: what is left, how long it will last, and how much to order next year.",u2g:"See how →",k4:"Long stack or <b>loose</b> wood? Place the pile's corners on the ground and walk around it: the app measures depth too. For loose wood, the stacked equivalent is only indicative.",s0:"2. Track what you burn",s1:"My piles",s1p:"Add a pile after measuring it, or by typing its volume. Garage, shed, back yard: each has its own gauge.",s2:"I log what I burn",s2p:"Only the pile you are using needs updating: a basket brought in, a slider, a new measurement or “finished”.",s3:"I plan ahead",s3p:"After two weeks: your pace, how long you will last and a suggested order for next winter. It is an estimate that improves as you log.",e6:"My wood",e7:"Update a pile",n2:"Calculate",n3:"Stere or m³",n4:"Technology",n5:"FAQ",b:"No ads · no data collected",h:"Check your delivery. Track your wood all winter.",p:"Woodpile Meter does two things: tells you whether the delivered wood matches your order, then tracks what you burn so you order the right amount next year.",c:"Notify me at launch",c2:"See examples",va:"Woodpile measured in augmented reality",
 t1:"1. Check your delivery",k1:"1. Aim at the ground",k1p:"Standing 2 m from the pile, sweep the ground in front of it. The phone recognises it and then knows the real scale, with no tape measure or reference object.",k2:"2. Place the feet, tilt the phone up",k2p:"Aim at the two bottom corners of the pile, then tilt the phone up: the height is detected and shown (if your phone cannot measure depth, you point at the top instead). Then the depth: one point on the ground, or the log length.",k3:"3. Compare",k3p:"Estimated volume in stacked m³ with its margin of error, stere equivalent, difference from your order and price per m³. When the margin is too wide to decide, the app says so.",
 t2:"The app in pictures",e1:"Tips",e2:"Home",e3:"Your order",e4:"The result",e5:"History",pdf:"📄 See a sample PDF report",
 t3:"Try the calculation",cp:"Don't have the app yet? Measure the front of the pile with a tape measure: its length and a few heights, from left to right. The calculation is the same as in the app.",f1:"Pile length (m)",f2:"Heights measured (m), left to right",f2a:"1 to 5 heights, evenly spaced. Only one? Take it in the middle.",f3:"Log length",f4:"Rows deep",f5:"Ordered",f6:"Unit",u1:"steres",f7:"Price paid (€, optional)",ru:"m³ stacked",rn:"Estimate with no legal value. With a tape measure, allow about ± 5%; in the app, the margin is calculated for each measurement.",
 t4:"Stere or m³?",sp1:"A stere is 1 m³ of neatly stacked 1 m logs. But once cut to 50, 33 or 25 cm, the logs settle: the same amount of wood takes up less space. That's why a “stere” of 33 cm logs only fills about 0.7 m³.",sp2:"In France, firewood is now sold by the m³ or by the kg: the stere is no longer a legal unit of sale. Woodpile Meter therefore shows the volume in <b>stacked m³</b>, and the stere equivalent for reference only.",kh1:"Log length",kh2:"Stacked m³ per stere",sp3:"Commonly published customary coefficients, for reference only.",
 t5:"The technology",tc:"Woodpile Meter uses Android's augmented reality (ARCore). By combining the camera and the motion sensors, the phone rebuilds the scene in 3D and knows real distances: no tape measure, no reference object needed.",tl:"<li><b>One reference floor</b>: the pile's corners are placed on the recognised floor, extended up to the foot of the pile.</li><li><b>Heights measured in the plane of the front face</b>: each point you aim at is brought back above the base, and the camera's depth is used when it is reliable.</li><li><b>Uneven top? No problem</b>: 3 to 7 heights, and the area is computed with trapezoids, like a surveyor.</li><li><b>An honest margin of error</b>: every result comes with its margin and range. A difference within the margin is not presented as a shortfall.</li><li><b>Everything on the phone</b>: no calculation and no photo is sent anywhere. The app works offline.</li>",tm:"No augmented reality on your phone? <b>Manual mode</b> does the same calculation from your tape-measure readings.",
-t6:"FAQ",px:"🎁 <b>Free</b>: 3 deliveries measured with the camera (even in several stacks), unlimited manual mode and history, tracking your piles and your statistics. <b>A one-time purchase</b>, no subscription, no ads: unlimited measurements, PDF report, how long your wood will last and how much to order for next winter.",q1:"Which phones?",r1:"Android 7 or newer. Augmented reality measurement needs an ARCore-compatible phone (most recent models); otherwise manual mode is available. Not on iPhone yet.",q2:"Does it need the internet?",r2:"No. Everything happens on the phone, at the back of the yard or at the end of the lane. Only the purchase goes through the Play Store.",q3:"What about loose wood?",r3:"Stack it before measuring: the first version measures stacked wood (against a wall, on a pallet or in a regular stack), in one or several stacks. Measuring a loose heap is not reliable enough yet.",q4:"Is the result legally binding?",r4:"No. It is an estimate, shown with its margin of error. It helps you check a delivery and discuss it with the seller, report in hand.",q5:"I sell firewood — is this for me?",r5:"Yes: the PDF report shows your customers the delivered volume, with an annotated photo. Write to us if you would like a version with your branding.",ct:"Contact:",ac:"Our apps",ml:"Legal notice",pv:"Privacy"};
+t6:"FAQ",px:"🎁 <b>Free</b>: 3 deliveries measured with the camera (even in several stacks), unlimited manual mode and history, tracking your piles, what is left and the total burned this winter. <b>A one-time purchase</b>, no subscription, no ads: unlimited measurements, PDF report, month-by-month statistics, how long your wood will last and how much to order for next winter.",q1:"Which phones?",r1:"Android 7 or newer. Augmented reality measurement needs an ARCore-compatible phone (most recent models); otherwise manual mode is available. Not on iPhone yet.",q2:"Does it need the internet?",r2:"No. Everything happens on the phone, at the back of the yard or at the end of the lane. Only the purchase goes through the Play Store.",q3:"What about loose wood?",r3:"Stack it before measuring: the first version measures stacked wood (against a wall, on a pallet or in a regular stack), in one or several stacks. Measuring a loose heap is not reliable enough yet.",q4:"Is the result legally binding?",r4:"No. It is an estimate, shown with its margin of error. It helps you check a delivery and discuss it with the seller, report in hand.",q5:"I sell firewood — is this for me?",r5:"Yes: the PDF report shows your customers the delivered volume, with an annotated photo. Write to us if you would like a version with your branding.",ct:"Contact:",ac:"Our apps",ml:"Legal notice",pv:"Privacy"};
 const fr={};document.querySelectorAll("[data-i]").forEach(e=>fr[e.dataset.i]=e.dataset.attr?e.getAttribute(e.dataset.attr):e.innerHTML);var cur="fr";
 function tl(){cur=cur=="fr"?"en":"fr";const d=cur=="fr"?fr:en;document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v===undefined)return;if(e.dataset.attr)e.setAttribute(e.dataset.attr,v);else e.innerHTML=v});document.querySelectorAll("img[data-src]").forEach(i=>i.src=i.dataset.src+"-"+cur+".png");document.getElementById("pdf").href="exemple-rapport-"+cur+".pdf";document.documentElement.lang=cur;document.querySelector(".lang").textContent=cur=="fr"?"EN":"FR";window.calc&&calc()}
 if(navigator.language&&!navigator.language.startsWith("fr"))tl();
