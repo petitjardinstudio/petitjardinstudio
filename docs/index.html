@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petit Jardin Studio — Applis Android utiles, sans publicité</title>
-<meta name="description" content="Petit Jardin Studio : des applis Android simples, sans publicité ni collecte de données. Chasseur de trèfles, Bûchomètre, SweepCount.">
+<meta name="description" content="Petit Jardin Studio : des applis Android simples, sans publicité ni collecte de données. Chasseur de trèfles, Bûchomètre, SweepCount, Atlas des cépages, Atlas des fromages.">
 <style>
 :root{--vert:#2e7d32;--texte:#1f2a22;--fond:#fbfaf6}
 *{box-sizing:border-box}body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--texte);background:var(--fond)}
@@ -10,7 +10,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 .lang{cursor:pointer;border:2px solid var(--vert);border-radius:20px;padding:4px 12px;background:none;color:var(--vert);font-weight:700}
 .intro{padding:40px 6vw 24px;max-width:900px}
 .intro h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 12px;line-height:1.1}.intro p{font-size:1.2rem;margin:0}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:40px 6vw 60px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:40px 6vw 60px}
 @media(max-width:980px){.apps{grid-template-columns:1fr}}
 .app{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;box-shadow:0 10px 30px #0000001a;transition:transform .2s,box-shadow .2s}
 .app:hover,.app:focus-visible{transform:translateY(-6px);box-shadow:0 16px 40px #00000026}
@@ -26,6 +26,9 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 .buche h2{color:#2e5e3e}.buche .go{background:#2e5e3e}.buche .img{background:#dfe9df}
 .sweep .img img{object-position:50% 0;transform:scale(1.06);transform-origin:50% 0}
 .sweep h2{color:#1f4e79}.sweep .go{background:#1f4e79}.sweep .img{background:#e8eff7}
+.atlas h2{color:#7b1e3a}.atlas .go{background:#7b1e3a}.atlas .img{background:#f3e1e4}.atlas .img img{object-position:50% 40%}
+.fromage h2{color:#9a5b00}.fromage .go{background:#9a5b00}.atlas.fromage .img{background:#f8ecc9}
+@media(min-width:981px){.apps>.app:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}}
 .promesse{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:0 6vw 50px;font-weight:700}
 .promesse span{background:#fff;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px #0000000f}
 .testeurs{margin:0 6vw;background:#e8f5e9;border:3px solid #ffd54f;border-radius:24px;padding:18px 24px;font-size:1.1rem;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -64,6 +67,17 @@ footer{text-align:center;padding:40px;color:#567}footer a{color:#567;margin:0 8p
 <div class="txt"><div class="pour" data-i="a3f">Pour le travail</div><h2 data-i="a3"><svg viewBox="18 18 72 72" aria-hidden="true" style="width:1.3em;height:1.3em;vertical-align:-.25em"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6ca6"/><stop offset="1" stop-color="#13324f"/></linearGradient></defs><rect x="18" y="18" width="72" height="72" rx="18" fill="url(#g)"/><path d="M31,40 V35 Q31,31 35,31 H40 M68,31 H73 Q77,31 77,35 V40 M77,68 V73 Q77,77 73,77 H68 M40,77 H35 Q31,77 31,73 V68" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffb300"><circle cx="43" cy="43" r="4.4"/><circle cx="54" cy="43" r="4.4"/><circle cx="65" cy="43" r="4.4"/><circle cx="43" cy="54" r="4.4"/><circle cx="54" cy="54" r="4.4"/><circle cx="65" cy="54" r="4.4"/></g><g fill="#ffffff73"><circle cx="43" cy="65" r="4.4"/><circle cx="54" cy="65" r="4.4"/><circle cx="65" cy="65" r="4.4"/></g></svg> SweepCount</h2>
 <p data-i="a3p">Montrez 2 exemples, SweepCount compte le reste : fers à béton, tubes, vis, cartons… sur une simple photo.</p>
 <span class="go" data-i="go">Découvrir →</span></div></a>
+
+<a class="app atlas" href="atlas/">
+<div class="img"><img src="atlas/img/carte.jpg" alt="Carte des régions viticoles" data-i="a4i" data-attr="alt"></div>
+<div class="txt"><div class="pour" data-i="a4f">Pour les curieux de vin · en préparation</div><h2 data-i="a4">🍇 Atlas des cépages</h2>
+<p data-i="a4p">Apprenez les raisins, voyez leurs grappes et leurs feuilles, et trouvez des pistes pendant une dégustation.</p>
+<span class="go" data-i="go">Découvrir →</span></div></a>
+<a class="app atlas fromage" href="fromages/">
+<div class="img"><img src="fromages/img/carte.jpg" alt="Carte des fromages de France" data-i="a5i" data-attr="alt"></div>
+<div class="txt"><div class="pour" data-i="a5f">Pour les gourmands · en préparation</div><h2 data-i="a5">🧀 Atlas des fromages</h2>
+<p data-i="a5p">Situez les fromages sur la carte, comparez odeurs et goûts, et retrouvez celui que vous dégustez.</p>
+<span class="go" data-i="go">Découvrir →</span></div></a>
 </main>
 
 <div class="promesse"><span data-i="v1">🚫 Sans publicité</span><span data-i="v2">🔒 Aucune donnée collectée</span><span data-i="v3">📴 Fonctionne hors ligne</span><span data-i="v4">💶 Prix clair, pas d'abonnement caché</span></div>
@@ -77,6 +91,8 @@ const en={tt:"🍀 <b>Clover Hunter</b> is looking for testers before its Google
 a1i:"Hand holding a four-leaf clover",a1f:"For kids",a1:"🍀 Clover Hunter",a1p:"The screen that sends kids outside: they go hunting for four-leaf clovers, and the camera helps them find one.",
 a2f:"For the home",a2:"🪵 Woodpile Meter",a2p:"1) Check your firewood delivery. 2) Track what you burn all winter and order the right amount.",
 a3i:"Objects counted automatically on a photo",a3f:"For work",a3p:"Show 2 examples, SweepCount counts the rest: rebar, pipes, screws, boxes… on a single photo.",
+a4i:"Map of wine regions",a4f:"For wine lovers · in progress",a4:"🍇 Grape Atlas",a4p:"Learn grape varieties, see their clusters and leaves, and get hints while tasting.",
+a5i:"Map of French cheeses",a5f:"For food lovers · in progress",a5:"🧀 Cheese Atlas",a5p:"Find cheeses on the map, compare smells and tastes, and identify the one you are tasting.",
 go:"Discover →",v1:"🚫 No ads",v2:"🔒 No data collected",v3:"📴 Works offline",v4:"💶 Clear pricing, no hidden subscription",ml:"Legal notice"};
 const fr={};document.querySelectorAll("[data-i]").forEach(e=>fr[e.dataset.i]=e.dataset.attr?e.getAttribute(e.dataset.attr):e.innerHTML);var cur="fr";
 function tl(){cur=cur=="fr"?"en":"fr";const d=cur=="fr"?fr:en;document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v===undefined)return;if(e.dataset.attr)e.setAttribute(e.dataset.attr,v);else e.innerHTML=v});const s=document.querySelector(".sweep img");if(s)s.src="sweepcount/exemple-image-"+cur+".jpg";document.documentElement.lang=cur;document.querySelector(".lang").textContent=cur=="fr"?"EN":"FR"}
